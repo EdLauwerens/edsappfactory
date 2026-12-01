@@ -9,7 +9,7 @@
 <!-- Proef: lettertype via Google Fonts. Voor de echte site zelf hosten (geen externe verzoeken). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,9 +20,9 @@
 
 <div class="wrap">
   <header class="top">
-    <a class="mark" href="./">Ed's <span>appFactory</span></a>
+    <a class="mark" href="index.html" data-keeplang>Ed's <span>appFactory</span></a>
     <nav>
-      <a href="#apps" data-t="nav.apps">Apps</a>
+      <a href="#wijn" data-t="nav.apps">Apps</a>
       <a href="#idee" data-t="nav.idea">App laten maken</a>
       <a href="support.html" data-keeplang data-t="nav.support">Support</a>
       <div class="lang" role="group" aria-label="Taal / Language / Sprache">
@@ -34,102 +34,109 @@
   <section class="hero" id="apps">
     <h1 data-t="hero.title">Van idee<br>tot app.</h1>
     <p class="lede" data-t="hero.lede">Ik maak apps voor iPhone, iPad, Mac en Android. Voor iedereen in de App Store en Google Play, of op maat voor jouw bedrijf of club.</p>
+
     <div class="shelf">
-      <div class="group"><span class="label" data-t="cat.wine">Wijn</span>
-        <div class="row"><a href="#wijn" title="Sip or Save"><img src="assets/icons/siporsave.png" alt="Sip or Save"></a></div></div>
-      <div class="group"><span class="label" data-t="cat.health">Gezond leven</span>
-        <div class="row"><a href="#gezond" title="LeefLang"><img src="assets/icons/leeflang.png" alt="LeefLang"></a></div></div>
-      <div class="group"><span class="label" data-t="cat.energy">Energie</span>
-        <div class="row">
-          <a href="#energie" title="Meterkast Monitor Maxi"><img src="assets/icons/maxi.png" alt="Meterkast Monitor Maxi"></a>
-          <a href="#energie" title="Meterkast Monitor Mini"><img src="assets/icons/mini.png" alt="Meterkast Monitor Mini"></a>
-          <a href="#energie" title="Stroomprijs Menubalk"><img src="assets/icons/stroomprijs.png" alt="Stroomprijs Menubalk"></a>
-        </div></div>
+      <div class="stand">
+        <div class="icons"><a href="#wijn"><img style="--i:0" src="assets/icons/siporsave.png" alt="Sip or Save"></a></div>
+        <div class="plank"></div><div class="label" data-t="cat.wine">Wijn</div>
+      </div>
+      <div class="stand">
+        <div class="icons"><a href="#gezond"><img style="--i:1" src="assets/icons/leeflang.png" alt="LeefLang"></a></div>
+        <div class="plank"></div><div class="label" data-t="cat.health">Gezond leven</div>
+      </div>
+      <div class="stand">
+        <div class="icons">
+          <a href="#energie"><img style="--i:2" src="assets/icons/maxi.png" alt="Meterkast Monitor Maxi"></a>
+          <a href="#energie"><img style="--i:3" src="assets/icons/mini.png" alt="Meterkast Monitor Mini"></a>
+          <a href="#energie"><img style="--i:4" src="assets/icons/stroomprijs.png" alt="Stroomprijs Menubalk"></a>
+        </div>
+        <div class="plank"></div><div class="label" data-t="cat.energy">Energie</div>
+      </div>
     </div>
   </section>
 
   <!-- Wijn -->
-  <section class="cat" id="wijn">
-    <div class="cat-head">
-      <div><div class="no">01</div><h2 data-t="cat.wine">Wijn</h2></div>
-      <p data-t="wine.intro">Weten wat er in je kelder ligt, en wanneer je het moet opdrinken.</p>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <div class="shot"><img src="assets/shots/siporsave-en.jpg" alt="Sip or Save"></div>
-        <div class="body">
-          <div class="title"><img src="assets/icons/siporsave.png" alt=""><div><h3>Sip or Save</h3><p class="tag" data-t="sos.tag">Bewaren, drinken of weggooien?</p></div></div>
-          <p class="desc" data-t="sos.desc">Fotografeer het etiket en je weet of een wijn nog beter wordt, nu op zijn best is of over datum. Met je eigen kelder en herinneringen.</p>
-          <p class="meta"><b>€ 1,99</b> · <span data-t="sos.meta">iPhone, iPad en Android · inclusief 25 scans</span></p>
-          <div class="btns">
-            <a class="btn" href="https://apps.apple.com/nl/app/sip-or-save/id6825921162"><svg><use href="#apple"/></svg>App Store</a>
-            <a class="btn ghost" href="https://play.google.com/store/apps/details?id=nl.appfactory.wineapp"><svg><use href="#play"/></svg>Google Play</a>
-          </div>
-          <p class="small"><a href="support.html#siporsave" data-keeplang>Support</a> · <a href="https://edlauwerens.github.io/siporsave-privacy/" data-t="w.privacy">Privacy</a></p>
+  <section class="group" id="wijn">
+    <div class="group-head"><h2 data-t="cat.wine">Wijn</h2><p data-t="wine.intro">Weten wat er in je kelder ligt, en wanneer je het moet opdrinken.</p></div>
+    <div class="products">
+      <article class="product wide" style="--tint:#EBDCDA">
+        <div class="plinth"><img src="assets/shots/siporsave-en.jpg" alt="Sip or Save"></div>
+        <div class="p-head"><img src="assets/icons/siporsave.png" alt=""><div><h3>Sip or Save</h3><p class="tag" data-t="sos.tag">Bewaren, drinken of weggooien?</p></div></div>
+        <p class="desc" data-t="sos.desc">Fotografeer het etiket en je weet of een wijn nog beter wordt, nu op zijn best is of over datum. Met je eigen kelder en herinneringen.</p>
+        <dl class="facts">
+          <dt data-t="m.price">Prijs</dt><dd>€ 1,99, <span data-t="n.sos">inclusief 25 scans</span></dd>
+          <dt data-t="m.for">Voor</dt><dd data-t="pf.mobile">iPhone, iPad en Android</dd>
+        </dl>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/nl/app/sip-or-save/id6825921162"><svg><use href="#apple"/></svg>App Store</a>
+          <a class="btn alt" href="https://play.google.com/store/apps/details?id=nl.appfactory.wineapp"><svg><use href="#play"/></svg>Google Play</a>
         </div>
+        <p class="aside"><a href="support.html#siporsave" data-keeplang>Support</a><a href="https://edlauwerens.github.io/siporsave-privacy/" data-t="w.privacy">Privacy</a></p>
       </article>
     </div>
   </section>
 
   <!-- Gezond leven -->
-  <section class="cat" id="gezond">
-    <div class="cat-head">
-      <div><div class="no">02</div><h2 data-t="cat.health">Gezond leven</h2></div>
-      <p data-t="health.intro">Inzicht in je gezondheid en levensduur, op basis van echte cijfers. Meer LeefLang-apps zijn onderweg.</p>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <div class="shot"><img src="assets/shots/leeflang-nl.jpg" alt="LeefLang"></div>
-        <div class="body">
-          <div class="title"><img src="assets/icons/leeflang.png" alt=""><div><h3>LeefLang</h3><p class="tag" data-t="ll.tag">Hoe oud word jij?</p></div></div>
-          <p class="desc" data-t="ll.desc">Veertien korte vragen, en je ziet hoe oud je naar verwachting wordt en wat stoppen met roken, meer bewegen of gezonder eten je oplevert. Op basis van cijfers van het CBS.</p>
-          <p class="meta"><b>€ 0,99</b> · <span data-t="ll.meta">iPhone, iPad en Android · in het Nederlands</span></p>
-          <div class="btns">
-            <a class="btn" href="https://apps.apple.com/nl/app/leeflang/id6817483549"><svg><use href="#apple"/></svg>App Store</a>
-            <a class="btn ghost" href="https://play.google.com/store/apps/details?id=nl.appfactory.leeflang"><svg><use href="#play"/></svg>Google Play</a>
-          </div>
-          <p class="small"><a href="https://edlauwerens.github.io/leeflang/" data-t="ll.site">Website</a> · <a href="support.html#leeflang" data-keeplang>Support</a> · <a href="https://edlauwerens.github.io/levensduur-privacy/" data-t="w.privacy">Privacy</a></p>
+  <section class="group" id="gezond">
+    <div class="group-head"><h2 data-t="cat.health">Gezond leven</h2><p data-t="health.intro">Inzicht in je gezondheid en levensduur, op basis van echte cijfers. Meer LeefLang-apps zijn onderweg.</p></div>
+    <div class="products">
+      <article class="product wide" style="--tint:#DCE6DF">
+        <div class="plinth"><img src="assets/shots/leeflang-nl.jpg" alt="LeefLang"></div>
+        <div class="p-head"><img src="assets/icons/leeflang.png" alt=""><div><h3>LeefLang</h3><p class="tag" data-t="ll.tag">Hoe oud word jij?</p></div></div>
+        <p class="desc" data-t="ll.desc">Veertien korte vragen, en je ziet hoe oud je naar verwachting wordt en wat stoppen met roken, meer bewegen of gezonder eten je oplevert. Op basis van cijfers van het CBS.</p>
+        <dl class="facts">
+          <dt data-t="m.price">Prijs</dt><dd>€ 0,99</dd>
+          <dt data-t="m.for">Voor</dt><dd data-t="pf.mobile">iPhone, iPad en Android</dd>
+          <dt data-t="m.lang">Taal</dt><dd data-t="n.ll">Nederlands</dd>
+        </dl>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/nl/app/leeflang/id6817483549"><svg><use href="#apple"/></svg>App Store</a>
+          <a class="btn alt" href="https://play.google.com/store/apps/details?id=nl.appfactory.leeflang"><svg><use href="#play"/></svg>Google Play</a>
         </div>
+        <p class="aside"><a href="https://edlauwerens.github.io/leeflang/" data-t="ll.site">Website</a><a href="support.html#leeflang" data-keeplang>Support</a><a href="https://edlauwerens.github.io/levensduur-privacy/" data-t="w.privacy">Privacy</a></p>
       </article>
     </div>
   </section>
 
   <!-- Energie -->
-  <section class="cat" id="energie">
-    <div class="cat-head">
-      <div><div class="no">03</div><h2 data-t="cat.energy">Energie</h2></div>
-      <p data-t="energy.intro">Zien wat je verbruikt en wat stroom kost, voor iedereen met een dynamisch contract of een HomeWizard P1-meter. Allemaal voor de Mac.</p>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <div class="shot"><img data-shot="maxi" src="assets/shots/maxi-nl.jpg" alt="Meterkast Monitor Maxi"></div>
-        <div class="body">
-          <div class="title"><img src="assets/icons/maxi.png" alt=""><div><h3>Meterkast Monitor Maxi</h3><p class="tag" data-t="maxi.tag">Je energie en kosten op je Mac</p></div></div>
-          <p class="desc" data-t="maxi.desc">Stroom, gas, water, zonnepanelen en thuisbatterijen, live en per dag, week, maand en jaar, met de kosten volgens jouw tarief.</p>
-          <p class="meta"><b>€ 3,99</b> · <span data-t="hw.meta">Mac · HomeWizard P1-meter nodig</span></p>
-          <div class="btns"><a class="btn" href="https://apps.apple.com/nl/app/id6835438905"><svg><use href="#apple"/></svg>Mac App Store</a></div>
-          <p class="small"><a href="support.html#meterkast" data-keeplang>Support</a> · <a href="https://edlauwerens.github.io/meterkastmonitor-privacy/" data-t="w.privacy">Privacy</a></p>
-        </div>
+  <section class="group" id="energie">
+    <div class="group-head"><h2 data-t="cat.energy">Energie</h2><p data-t="energy.intro">Zien wat je verbruikt en wat stroom kost, voor iedereen met een dynamisch contract of een HomeWizard P1-meter. Allemaal voor de Mac.</p></div>
+    <div class="products">
+      <article class="product wide" style="--tint:#E3DFEC">
+        <div class="plinth"><img data-shot="maxi" src="assets/shots/maxi-nl.jpg" alt="Meterkast Monitor Maxi"></div>
+        <div class="p-head"><img src="assets/icons/maxi.png" alt=""><div><h3>Meterkast Monitor Maxi</h3><p class="tag" data-t="maxi.tag">Je energie en kosten op je Mac</p></div></div>
+        <p class="desc" data-t="maxi.desc">Stroom, gas, water, zonnepanelen en thuisbatterijen, live en per dag, week, maand en jaar, met de kosten volgens jouw tarief.</p>
+        <dl class="facts">
+          <dt data-t="m.price">Prijs</dt><dd>€ 3,99</dd>
+          <dt data-t="m.for">Voor</dt><dd>Mac</dd>
+          <dt data-t="m.needs">Nodig</dt><dd data-t="n.hw">HomeWizard P1-meter</dd>
+        </dl>
+        <div class="btns"><a class="btn" href="https://apps.apple.com/nl/app/id6835438905"><svg><use href="#apple"/></svg>Mac App Store</a></div>
+        <p class="aside"><a href="support.html#meterkast" data-keeplang>Support</a><a href="https://edlauwerens.github.io/meterkastmonitor-privacy/" data-t="w.privacy">Privacy</a></p>
       </article>
-      <article class="card">
-        <div class="shot"><img data-shot="mini" src="assets/shots/mini-nl.jpg" alt="Meterkast Monitor Mini"></div>
-        <div class="body">
-          <div class="title"><img src="assets/icons/mini.png" alt=""><div><h3>Meterkast Monitor Mini</h3><p class="tag" data-t="mini.tag">Je meterkast in de menubalk</p></div></div>
-          <p class="desc" data-t="mini.desc">Je verbruik, je thuisbatterijen en de stroomprijs van nu. Eén klik en je ziet wat je vandaag hebt verbruikt en wat het kost.</p>
-          <p class="meta"><b>€ 1,99</b> · <span data-t="hw.meta">Mac · HomeWizard P1-meter nodig</span></p>
-          <div class="btns"><a class="btn todo" href="#" title="Link nog invullen"><svg><use href="#apple"/></svg>Mac App Store</a></div>
-          <p class="small"><a href="support.html#meterkast" data-keeplang>Support</a> · <a href="https://edlauwerens.github.io/meterkastmonitor-privacy/" data-t="w.privacy">Privacy</a></p>
-        </div>
+      <article class="product" style="--tint:#E3DFEC">
+        <div class="plinth"><img data-shot="mini" src="assets/shots/mini-nl.jpg" alt="Meterkast Monitor Mini"></div>
+        <div class="p-head"><img src="assets/icons/mini.png" alt=""><div><h3>Meterkast Monitor Mini</h3><p class="tag" data-t="mini.tag">Je meterkast in de menubalk</p></div></div>
+        <p class="desc" data-t="mini.desc">Je verbruik, je thuisbatterijen en de stroomprijs van nu. Eén klik en je ziet wat je vandaag hebt verbruikt en wat het kost.</p>
+        <dl class="facts">
+          <dt data-t="m.price">Prijs</dt><dd>€ 1,99</dd>
+          <dt data-t="m.for">Voor</dt><dd>Mac</dd>
+          <dt data-t="m.needs">Nodig</dt><dd data-t="n.hw">HomeWizard P1-meter</dd>
+        </dl>
+        <div class="btns"><a class="btn soon" href="#" title="Link nog invullen"><svg><use href="#apple"/></svg>Mac App Store</a></div>
+        <p class="aside"><a href="support.html#meterkast" data-keeplang>Support</a><a href="https://edlauwerens.github.io/meterkastmonitor-privacy/" data-t="w.privacy">Privacy</a></p>
       </article>
-      <article class="card">
-        <div class="shot"><img data-shot="stroomprijs" src="assets/shots/stroomprijs-nl.jpg" alt="Stroomprijs Menubalk"></div>
-        <div class="body">
-          <div class="title"><img src="assets/icons/stroomprijs.png" alt=""><div><h3>Stroomprijs Menubalk</h3><p class="tag" data-t="sp.tag">Wat kost stroom nu?</p></div></div>
-          <p class="desc" data-t="sp.desc">De dynamische stroomprijs van dit uur in je menubalk, met de goedkoopste uren van vandaag en morgen en een seintje als ze beginnen.</p>
-          <p class="meta"><b>€ 0,99</b> · <span data-t="sp.meta">Mac · Nederlandse stroomprijzen</span></p>
-          <div class="btns"><a class="btn todo" href="#" title="Link nog invullen"><svg><use href="#apple"/></svg>Mac App Store</a></div>
-          <p class="small"><a href="support.html#stroomprijs" data-keeplang>Support</a> · <a href="https://edlauwerens.github.io/meterkastmonitor-privacy/stroomprijs.html" data-t="w.privacy">Privacy</a></p>
-        </div>
+      <article class="product" style="--tint:#DCE7DA">
+        <div class="plinth"><img data-shot="stroomprijs" src="assets/shots/stroomprijs-nl.jpg" alt="Stroomprijs Menubalk"></div>
+        <div class="p-head"><img src="assets/icons/stroomprijs.png" alt=""><div><h3>Stroomprijs Menubalk</h3><p class="tag" data-t="sp.tag">Wat kost stroom nu?</p></div></div>
+        <p class="desc" data-t="sp.desc">De dynamische stroomprijs van dit uur in je menubalk, met de goedkoopste uren van vandaag en morgen en een seintje als ze beginnen.</p>
+        <dl class="facts">
+          <dt data-t="m.price">Prijs</dt><dd>€ 0,99</dd>
+          <dt data-t="m.for">Voor</dt><dd>Mac</dd>
+          <dt data-t="m.prices">Prijzen</dt><dd data-t="n.sp">Nederlandse stroommarkt</dd>
+        </dl>
+        <div class="btns"><a class="btn soon" href="#" title="Link nog invullen"><svg><use href="#apple"/></svg>Mac App Store</a></div>
+        <p class="aside"><a href="support.html#stroomprijs" data-keeplang>Support</a><a href="https://edlauwerens.github.io/meterkastmonitor-privacy/stroomprijs.html" data-t="w.privacy">Privacy</a></p>
       </article>
     </div>
   </section>
@@ -143,9 +150,9 @@
       <a class="btn" data-href="ideamail" href="mailto:edsoftinfo@icloud.com?subject=Idee%20voor%20een%20app" data-t="idea.cta">Mail me je idee</a>
     </div>
     <ol class="steps">
-      <li><b data-t="idea.s1t">1 · Je vertelt je idee</b><span data-t="idea.s1">Wat moet de app doen, en voor wie?</span></li>
-      <li><b data-t="idea.s2t">2 · We maken een plan</b><span data-t="idea.s2">Welke apparaten, wat het kost en wanneer het klaar is.</span></li>
-      <li><b data-t="idea.s3t">3 · Ik bouw de app</b><span data-t="idea.s3">En zet hem in de App Store en Google Play, of alleen bij jouw mensen.</span></li>
+      <li><b data-t="idea.s1tb">Je vertelt je idee</b><span data-t="idea.s1">Wat moet de app doen, en voor wie?</span></li>
+      <li><b data-t="idea.s2tb">We maken een plan</b><span data-t="idea.s2">Welke apparaten, wat het kost en wanneer het klaar is.</span></li>
+      <li><b data-t="idea.s3tb">Ik bouw de app</b><span data-t="idea.s3">En zet hem in de App Store en Google Play, of alleen bij jouw mensen.</span></li>
     </ol>
   </section>
 
@@ -158,8 +165,7 @@
       <p><span data-t="about.mail">Vragen of ideeën? Mail me op</span> <a href="mailto:edsoftinfo@icloud.com">edsoftinfo@icloud.com</a>.</p>
     </div>
   </section>
-
-  <section class="principles">
+  <section class="promises">
     <div><h3 data-t="pr.1t">Eén keer betalen</h3><p data-t="pr.1p">Geen abonnementen. Wat je koopt, is van jou.</p></div>
     <div><h3 data-t="pr.2t">Privacy eerst</h3><p data-t="pr.2p">Geen tracking, geen advertenties, geen account nodig.</p></div>
     <div><h3 data-t="pr.3t">Gemaakt in Nederland</h3><p data-t="pr.3p">Door één maker, met support van diezelfde maker.</p></div>
@@ -167,8 +173,8 @@
 </div>
 
 <footer><div class="wrap">
-  <b style="color:var(--ink);font-weight:500">Ed's appFactory</b>
-  <a href="#apps" data-t="nav.apps">Apps</a>
+  <b>Ed's appFactory</b>
+  <a href="#wijn" data-t="nav.apps">Apps</a>
   <a href="#idee" data-t="nav.idea">App laten maken</a>
   <a href="support.html" data-keeplang data-t="f.support">Support en privacy</a>
   <a href="mailto:edsoftinfo@icloud.com">edsoftinfo@icloud.com</a>
@@ -176,6 +182,20 @@
 </div></footer>
 
 <script src="texts.js"></script>
+<script>
+Object.assign(window.T.en, {
+  "m.price": "Price", "m.for": "For", "m.lang": "Language", "m.needs": "Requires", "m.prices": "Prices",
+  "pf.mobile": "iPhone, iPad and Android", "n.sos": "25 scans included", "n.ll": "Dutch",
+  "n.hw": "HomeWizard P1 meter", "n.sp": "Dutch electricity market",
+  "idea.s1tb": "You tell me your idea", "idea.s2tb": "We make a plan", "idea.s3tb": "I build the app"
+});
+Object.assign(window.T.de, {
+  "m.price": "Preis", "m.for": "Für", "m.lang": "Sprache", "m.needs": "Benötigt", "m.prices": "Preise",
+  "pf.mobile": "iPhone, iPad und Android", "n.sos": "inklusive 25 Scans", "n.ll": "Niederländisch",
+  "n.hw": "HomeWizard-P1-Zähler", "n.sp": "Niederländischer Strommarkt",
+  "idea.s1tb": "Du erzählst mir deine Idee", "idea.s2tb": "Wir machen einen Plan", "idea.s3tb": "Ich baue die App"
+});
+</script>
 <script src="lang.js"></script>
 </body>
 </html>
