@@ -24,11 +24,10 @@ wijzigen. `style.css` wel. Favicon en deelplaatje (`assets/og.png`): `swift desi
 Lokaal bekijken: `python3 -m http.server 8765` in deze map, dan http://localhost:8765.
 
 ## Nog open
-- Mac App Store-links van Meterkast Monitor Mini en Stroomprijs Menubalk (staan op "Binnenkort"); de link van de Maxi
-  werkt pas als die in de winkel staat (01-12-2026 nog niet gevonden via de iTunes-zoekfunctie).
+- Mac App Store-links van Meterkast Monitor Maxi, Mini en Stroomprijs Menubalk (staan op "Binnenkort"; 01-12-2026 nog
+  niet in de winkel gevonden). Invullen in `content.py` bij `buttons`.
 - Support- en privacypagina's staan nog op de oude GitHub Pages-adressen; later eventueel verhuizen.
 
 ## Domeinen
-edsappfactory.nl en edsappfactory.eu besteld door Ed bij OVHcloud (01-12-2026), 1 jaar, met DNSSEC en Zimbra Starter
-(gratis). Verlenging vanaf december 2027: € 5,84 (.nl) + € 8,59 (.eu) per jaar excl. btw; automatisch verlengen staat
-volgens Ed standaard aan. Nog doen: DNS naar GitHub Pages, .eu doorsturen naar .nl.
+edsappfactory.nl en edsappfactory.eu (OVHcloud). Nog doen: DNS naar GitHub Pages, .eu doorsturen naar .nl.
+Let op: deze map wordt in zijn geheel gepubliceerd (ook dit bestand); zet hier niets privés in.

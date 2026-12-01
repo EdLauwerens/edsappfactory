@@ -132,7 +132,7 @@ def product(key, lang):
       <article class="product {a['kind']}" id="{key}" style="--tint:{a['tint']}">
         <header class="p-head"><img src="/assets/icons/{a['icon']}" width="256" height="256" alt="">
           <div><h3>{esc(a['name'])}</h3><p class="tag">{esc(a['tag'][lang])}</p></div></header>
-        <div class="plinth" tabindex="0" role="group" aria-label="{esc(t['shots_label'])} {esc(a['name'])}"><div class="reel">{''.join(shots)}</div></div>
+        <div class="plinth"><div class="reel" tabindex="0" role="group" aria-label="{esc(t['shots_label'])} {esc(a['name'])}">{''.join(shots)}</div></div>
         <div class="p-body">
           <p class="desc">{esc(a['desc'][lang])}</p>
           <div class="p-side">
@@ -211,7 +211,7 @@ def support(lang):
             rows.append(f"""<div class="item" id="{key}"><img src="/assets/icons/{a['icon']}" width="256" height="256" alt="">
         <span class="name">{esc(label or a['name'])}</span>
         <span class="links"><a class="btn alt" href="{a['support']}">{t['support']}</a><a class="btn alt" href="{a['privacy']}">{t['privacy']}</a></span></div>""")
-    return f"""{head(lang, t['support_title'] + " · Ed's appFactory", t['support_lede'], 'support.html')}
+    return f"""{head(lang, t['support_title'] + " · Ed's appFactory", t['support_lede'] + ' ' + EMAIL, 'support.html')}
 <body>
 {header(lang, 'support.html')}
   <main class="page">
@@ -239,6 +239,12 @@ def chooser():
 <meta name="description" content="{esc(T['en']['description'])}">
 {alts}
 <link rel="alternate" hreflang="x-default" href="{SITE}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ed's appFactory">
+<meta property="og:description" content="{esc(T['en']['description'])}">
+<meta property="og:url" content="{SITE}/">
+<meta property="og:image" content="{SITE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <script>
 (function () {{
