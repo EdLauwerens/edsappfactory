@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support en privacy — Ed's appFactory</title>
+<link rel="icon" href="assets/icons/siporsave.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="index.html" data-keeplang>Ed's <span>appFactory</span></a>
+    <nav>
+      <a href="index.html#apps" data-keeplang data-t="nav.apps">Apps</a>
+      <a href="index.html#idee" data-keeplang data-t="nav.idea">App laten maken</a>
+      <div class="lang" role="group" aria-label="Taal / Language / Sprache">
+        <button data-lang="nl">NL</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 data-t="h1">Support en privacy</h1>
+    <p class="lede"><span data-t="lede">Kies je app voor hulp, veelgestelde vragen en de privacyverklaring. Staat je vraag er niet bij? Mail me op</span> <a href="mailto:edsoftinfo@icloud.com">edsoftinfo@icloud.com</a>.</p>
+
+    <div class="list">
+      <h2 data-t="cat.wine">Wijn</h2>
+      <div class="item" id="siporsave"><img src="assets/icons/siporsave.png" alt=""><span class="name">Sip or Save</span>
+        <span class="links"><a class="btn ghost" href="https://edlauwerens.github.io/siporsave-privacy/support.html">Support</a><a class="btn ghost" href="https://edlauwerens.github.io/siporsave-privacy/" data-t="w.privacy">Privacy</a></span></div>
+
+      <h2 data-t="cat.health">Gezond leven</h2>
+      <div class="item" id="leeflang"><img src="assets/icons/leeflang.png" alt=""><span class="name">LeefLang</span>
+        <span class="links"><a class="btn ghost" href="https://edlauwerens.github.io/levensduur-privacy/support.html">Support</a><a class="btn ghost" href="https://edlauwerens.github.io/levensduur-privacy/" data-t="w.privacy">Privacy</a></span></div>
+
+      <h2 data-t="cat.energy">Energie</h2>
+      <div class="item" id="meterkast"><img src="assets/icons/maxi.png" alt=""><span class="name">Meterkast Monitor Maxi <span style="color:var(--muted);font-weight:400">&amp; Mini</span></span>
+        <span class="links"><a class="btn ghost" href="https://edlauwerens.github.io/meterkastmonitor-privacy/support.html">Support</a><a class="btn ghost" href="https://edlauwerens.github.io/meterkastmonitor-privacy/" data-t="w.privacy">Privacy</a></span></div>
+      <div class="item" id="stroomprijs"><img src="assets/icons/stroomprijs.png" alt=""><span class="name">Stroomprijs Menubalk</span>
+        <span class="links"><a class="btn ghost" href="https://edlauwerens.github.io/meterkastmonitor-privacy/stroomprijs-support.html">Support</a><a class="btn ghost" href="https://edlauwerens.github.io/meterkastmonitor-privacy/stroomprijs.html" data-t="w.privacy">Privacy</a></span></div>
+    </div>
+  </main>
+</div>
+
+<footer><div class="wrap">
+  <b style="color:var(--ink);font-weight:500">Ed's appFactory</b>
+  <a href="index.html#apps" data-keeplang data-t="nav.apps">Apps</a>
+  <a href="index.html#idee" data-keeplang data-t="nav.idea">App laten maken</a>
+  <a href="mailto:edsoftinfo@icloud.com">edsoftinfo@icloud.com</a>
+  <span class="copy">© 2026 Ed Lauwerens</span>
+</div></footer>
+
+<script>
+window.T = {
+  titles: { nl: "Support en privacy — Ed's appFactory", en: "Support and privacy — Ed's appFactory", de: "Support und Datenschutz — Ed's appFactory" },
+  en: {
+    "nav.apps": "Apps", "nav.idea": "Have an app made",
+    "h1": "Support and privacy",
+    "lede": "Choose your app for help, frequently asked questions and the privacy policy. Can't find your question? Email me at",
+    "cat.wine": "Wine", "cat.health": "Healthy living", "cat.energy": "Energy", "w.privacy": "Privacy"
+  },
+  de: {
+    "nav.apps": "Apps", "nav.idea": "App entwickeln lassen",
+    "h1": "Support und Datenschutz",
+    "lede": "Wähle deine App für Hilfe, häufige Fragen und die Datenschutzerklärung. Deine Frage ist nicht dabei? Schreib mir an",
+    "cat.wine": "Wein", "cat.health": "Gesund leben", "cat.energy": "Energie", "w.privacy": "Datenschutz"
+  }
+};
+</script>
+<script src="lang.js"></script>
+</body>
+</html>
