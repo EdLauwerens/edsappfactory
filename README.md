@@ -9,3 +9,7 @@ Nog te doen vóór livegang: lettertype Inter Tight zelf hosten (nu Google Fonts
 privacy en support, doorverwijzingen vanaf de oude GitHub Pages-sites.
 
 Lokaal bekijken: `python3 -m http.server 8765 -d ~/EdsAppFactorySite` en open http://localhost:8765.
+
+Domeinen: edsappfactory.nl en edsappfactory.eu besteld door Ed bij OVHcloud (01-12-2026), 1 jaar, met DNSSEC en
+Zimbra Starter (gratis). Verlenging vanaf december 2027: € 5,84 (.nl) + € 8,59 (.eu) per jaar excl. btw.
+Nog doen: automatisch verlengen aan, DNS naar GitHub Pages, .eu doorsturen naar .nl.
