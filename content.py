@@ -136,7 +136,7 @@ APPS = {
                   ("for", MOBILE)],
         "buttons": [("appstore", "https://apps.apple.com/nl/app/sip-or-save/id6825921162"),
                     ("play", "https://play.google.com/store/apps/details?id=nl.appfactory.wineapp")],
-        "shots": ["siporsave-1.jpg", "siporsave-2.jpg", "siporsave-3.jpg"],
+        "shots": ["siporsave-0.jpg", "siporsave-1.jpg", "siporsave-2.jpg", "siporsave-3.jpg"],
         "support": PRIVACY + "/siporsave-privacy/support.html", "privacy": PRIVACY + "/siporsave-privacy/",
     },
     "leeflang": {
