@@ -150,7 +150,7 @@ APPS = {
     },
     "leeflang": {
         "short": "LeefLang",  # onder het icoon bovenaan de homepage
-        "name": "LeefLang", "icon": "leeflang.png", "tint": "#DCE6DF", "kind": "phone",
+        "name": "LeefLang", "icon": "leeflang.png", "tint": "#456A5A", "kind": "phone",
         "tag": {"nl": "Hoe oud word jij?", "en": "How old will you get?", "de": "Wie alt wirst du?"},
         "desc": {"nl": "Veertien korte vragen, en je ziet hoe oud je naar verwachting wordt en wat stoppen met roken, meer bewegen of gezonder eten je oplevert. Op basis van cijfers van het CBS.",
                  "en": "Fourteen short questions show your expected lifespan and what quitting smoking, moving more or eating better could add. Based on Statistics Netherlands (CBS) data.",
