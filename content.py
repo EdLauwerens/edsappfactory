@@ -39,6 +39,8 @@ T = {
         "promises": [("Geen abonnementen", "Je koopt een app één keer. Extra's, zoals scans, alleen als je ze wilt."),
                      ("Privacy eerst", "Geen tracking, geen advertenties, geen account nodig."),
                      ("Gemaakt in Nederland", "Door één maker, met support van diezelfde maker.")],
+        "ask_title": "Vraag?", "ask_text": "Mail me gerust. Ik lees alles zelf.", "ask_cta": "Mail me", "ask_subject": "Vraag over een app",
+        "lede_short": "Kies je app voor hulp, veelgestelde vragen en de privacyverklaring.",
         "support_title": "Support en privacy",
         "support_lede": "Kies je app voor hulp, veelgestelde vragen en de privacyverklaring. Staat je vraag er niet bij? Mail me op",
         "footer_support": "Support en privacy",
@@ -70,6 +72,8 @@ T = {
         "promises": [("No subscriptions", "You buy an app once. Extras, such as scans, only if you want them."),
                      ("Privacy first", "No tracking, no ads, no account needed."),
                      ("Made in the Netherlands", "By one maker, with support from that same maker.")],
+        "ask_title": "A question?", "ask_text": "Just email me. I read everything myself.", "ask_cta": "Email me", "ask_subject": "A question about an app",
+        "lede_short": "Choose your app for help, frequently asked questions and the privacy policy.",
         "support_title": "Support and privacy",
         "support_lede": "Choose your app for help, frequently asked questions and the privacy policy. Can't find your question? Email me at",
         "footer_support": "Support and privacy",
@@ -101,6 +105,8 @@ T = {
         "promises": [("Keine Abos", "Du kaufst eine App einmal. Extras wie Scans nur, wenn du sie willst."),
                      ("Datenschutz zuerst", "Kein Tracking, keine Werbung, kein Konto nötig."),
                      ("Gemacht in den Niederlanden", "Von einem Entwickler, mit Support vom selben Entwickler.")],
+        "ask_title": "Eine Frage?", "ask_text": "Schreib mir einfach. Ich lese alles selbst.", "ask_cta": "Schreib mir", "ask_subject": "Frage zu einer App",
+        "lede_short": "Wähle deine App für Hilfe, häufige Fragen und die Datenschutzerklärung.",
         "support_title": "Support und Datenschutz",
         "support_lede": "Wähle deine App für Hilfe, häufige Fragen und die Datenschutzerklärung. Deine Frage ist nicht dabei? Schreib mir an",
         "footer_support": "Support und Datenschutz",
@@ -135,6 +141,7 @@ MAC = {"nl": "Mac", "en": "Mac", "de": "Mac"}
 # shots: lijst bestandsnamen in assets/shots; "{lang}" wordt "nl" (Nederlandse site) of "en" (Engels en Duits).
 APPS = {
     "siporsave": {
+        "card": "#6E1F2E",  # kleur van de kaart op de supportpagina
         "short": "Sip or Save",  # onder het icoon bovenaan de homepage
         "name": "Sip or Save", "icon": "siporsave.png", "tint": "#6E1F2E", "kind": "phone",
         "tag": {"nl": "Bewaren, drinken of weggooien?", "en": "Keep, drink or ditch?", "de": "Lagern, trinken oder weg damit?"},
@@ -149,6 +156,7 @@ APPS = {
         "support": PRIVACY + "/siporsave-privacy/support.html", "privacy": PRIVACY + "/siporsave-privacy/",
     },
     "leeflang": {
+        "card": "#456A5A",  # kleur van de kaart op de supportpagina
         "short": "LeefLang",  # onder het icoon bovenaan de homepage
         "name": "LeefLang", "icon": "leeflang.png", "tint": "#456A5A", "kind": "phone",
         "tag": {"nl": "Hoe oud word jij?", "en": "How old will you get?", "de": "Wie alt wirst du?"},
@@ -161,9 +169,12 @@ APPS = {
                     ("play", "https://play.google.com/store/apps/details?id=nl.appfactory.leeflang")],
         "shots": ["leeflang-0.jpg", "leeflang-1.jpg", "leeflang-2.jpg", "leeflang-3.jpg"],
         "website": PRIVACY + "/leeflang/",
+        "extra_links": [({"nl": "Waarop is dit gebaseerd?", "en": "What is it based on? (in Dutch)", "de": "Worauf basiert das? (auf Niederländisch)"},
+                         PRIVACY + "/leeflang/berekening.html")],
         "support": PRIVACY + "/levensduur-privacy/support.html", "privacy": PRIVACY + "/levensduur-privacy/",
     },
     "maxi": {
+        "card": "#3D3461",  # kleur van de kaart op de supportpagina
         "short": "Meterkast Maxi",  # onder het icoon bovenaan de homepage
         "name": "Meterkast Monitor Maxi", "icon": "maxi.png", "tint": "#E3DFEC", "kind": "mac",
         "tag": {"nl": "Je energie en kosten op je Mac", "en": "Your energy and costs on your Mac", "de": "Deine Energie und Kosten auf dem Mac"},
@@ -176,6 +187,7 @@ APPS = {
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "mini": {
+        "card": "#3D3461",  # kleur van de kaart op de supportpagina
         "short": "Meterkast Mini",  # onder het icoon bovenaan de homepage
         "name": "Meterkast Monitor Mini", "icon": "mini.png", "tint": "#E3DFEC", "kind": "mac",
         "tag": {"nl": "Je meterkast in de menubalk", "en": "Your energy in the menu bar", "de": "Dein Zählerkasten in der Menüleiste"},
@@ -188,6 +200,7 @@ APPS = {
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "stroomprijs": {
+        "card": "#263139",  # kleur van de kaart op de supportpagina
         "short": "Stroomprijs",  # onder het icoon bovenaan de homepage
         "name": "Stroomprijs Menubalk", "icon": "stroomprijs.png", "tint": "#DCE7DA", "kind": "mac",
         "tag": {"nl": "Wat kost stroom nu?", "en": "What does electricity cost right now?", "de": "Was kostet Strom gerade?"},

@@ -245,22 +245,44 @@ def home(lang):
 
 def support(lang):
     t = T[lang]
-    rows = []
+    groups = []
     for g in GROUPS:
-        rows.append(f"<h2>{g['name'][lang]}</h2>")
+        cards = []
         for key, label in SUPPORT_ROWS.get(g["id"], [(k, None) for k in g["apps"]]):
             a = APPS[key]
-            rows.append(f"""<div class="item" id="{key}"><img src="/assets/icons/{a['icon']}" width="256" height="256" alt="">
-        <span class="name">{esc(label or a['name'])}</span>
-        <span class="links"><a class="btn alt" href="{a['support']}">{t['support']}</a><a class="btn alt" href="{a['privacy']}">{t['privacy']}</a></span></div>""")
+            links = [f'<a href="{a["support"]}">{t["support"]}</a>', f'<a href="{a["privacy"]}">{t["privacy"]}</a>']
+            links += [f'<a href="{url}">{esc(text[lang])}</a>' for text, url in a.get("extra_links", [])]
+            cards.append(f"""
+      <article class="help-card" id="{key}" style="--card:{a['card']}">
+        <img src="/assets/icons/{a['icon']}" width="256" height="256" alt="">
+        <h3>{esc(label or a['name'])}</h3>
+        <p>{esc(a['tag'][lang])}</p>
+        <nav class="help-links" aria-label="{esc(label or a['name'])}">{''.join(links)}</nav>
+      </article>""")
+        groups.append(f"""
+    <section class="help-group">
+      <h2>{g['name'][lang]}</h2>
+      <div class="help-cards">{''.join(cards)}
+      </div>
+    </section>""")
+    mail = f"mailto:{EMAIL}?subject={quote(t['ask_subject'])}"
     return f"""{head(lang, t['support_title'] + " · Ed's appFactory", t['support_lede'] + ' ' + EMAIL, 'support.html')}
 <body>
 {header(lang, 'support.html')}
-  <main class="page">
-    <h1>{esc(t['support_title'])}</h1>
-    <p class="lede">{esc(t['support_lede'])} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-    <div class="list">
-      {chr(10).join(rows)}
+  <main class="page help">
+    <div class="help-top">
+      <div>
+        <h1>{esc(t['support_title'])}</h1>
+        <p class="lede">{esc(t['lede_short'])}</p>
+      </div>
+      <aside class="ask">
+        <h2>{esc(t['ask_title'])}</h2>
+        <p>{esc(t['ask_text'])}</p>
+        <a class="btn" href="{mail}">{esc(t['ask_cta'])}</a>
+        <a class="ask-mail" href="mailto:{EMAIL}">{EMAIL}</a>
+      </aside>
+    </div>
+    <div class="help-groups">{''.join(groups)}
     </div>
   </main>
 </div>
