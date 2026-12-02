@@ -114,17 +114,53 @@ a.btn.alt:hover { background: var(--fjord-2); }
 .aside a { color: var(--slate); text-underline-offset: 3px; }
 .aside a:hover { color: var(--ink); }
 
-/* Idee */
-.idea { margin: 160px 0 0; background: var(--white); border-radius: 28px; padding: 72px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; }
-.idea h2 { font-weight: 800; font-size: clamp(38px, 5vw, 64px); line-height: .95; letter-spacing: -.05em; margin: 0 0 24px; }
-.idea p { color: var(--slate); margin: 0 0 16px; max-width: 30em; }
-.btn.big { margin-top: 16px; height: 52px; padding: 0 26px; font-size: 16px; }
-.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; align-self: center; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; padding: 22px 0; border-top: 1px solid var(--line); }
-.steps li:last-child { border-bottom: 1px solid var(--line); }
-.steps li::before { content: counter(s); grid-row: span 2; font-weight: 800; font-size: 28px; line-height: 1; color: var(--pine); letter-spacing: -.04em; }
-.steps b { font-weight: 700; }
-.steps span { color: var(--slate); font-size: 15px; }
+/* Idee: dennengroen blok; rechts een telefoon waarin een app uit een schets wordt opgebouwd */
+.idea {
+  --sun: #F2C14E; --cream: #F4F1E8;
+  margin: 160px 0 0; background: var(--pine); color: var(--cream); border-radius: 32px; padding: 80px 72px 64px;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: center;
+}
+.idea h2 { font-weight: 800; font-size: clamp(40px, 5.4vw, 72px); line-height: .94; letter-spacing: -.05em; margin: 0 0 28px; color: #fff; }
+.idea p { color: rgba(244, 241, 232, .82); margin: 0 0 16px; max-width: 30em; font-size: 18px; }
+.btn.sun { margin-top: 18px; height: 54px; padding: 0 28px; font-size: 16px; font-weight: 700; background: var(--sun); color: var(--ink); border-radius: 14px; }
+a.btn.sun:hover { background: #F7D06C; }
+
+.idea-art { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.idea-art svg { width: 100%; max-width: 320px; height: auto; overflow: visible; }
+.idea-art figcaption { margin-top: 10px; font-size: 17px; font-weight: 500; color: var(--cream); text-align: center; min-height: 1.6em; }
+.idea-art .phone { fill: #23392F; stroke: var(--cream); stroke-width: 3; }
+.idea-art .speaker { fill: rgba(244, 241, 232, .35); }
+.idea-art .app-title { fill: var(--cream); font: 700 17px "Schibsted Grotesk", system-ui, sans-serif; letter-spacing: -.01em; }
+.idea-art .blk { fill: var(--c); stroke: var(--cream); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.idea-art .badge circle { fill: var(--sun); }
+.idea-art .badge path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.idea-art .badge, .idea-art .spark, .idea-art .bulb { transform-box: fill-box; transform-origin: center; }
+.idea-art .spark path { fill: var(--sun); }
+.idea-art .bulb path { fill: none; stroke: var(--sun); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.idea-art .bulb .glow { fill: var(--sun); opacity: .18; }
+
+/* Eén ronde (5 s): lampje gaat aan, schets wordt getekend, vlakken krijgen kleur, vinkje. */
+.idea-art .run .bulb .glow { animation: glow 1.2s ease-out both; }
+.idea-art .run .blk { animation: sketch .7s ease-out backwards, colour .45s ease-out backwards; animation-delay: calc(.5s + var(--d)), calc(1.4s + var(--d)); }
+.idea-art .run .badge { animation: pop .5s cubic-bezier(.2, 1.4, .4, 1) 2.6s backwards; }
+.idea-art .run .spark { animation: twinkle 1.6s ease-out 2.8s backwards; }
+@keyframes glow { 0% { opacity: 0; transform: scale(.4); } 50% { opacity: .45; transform: scale(1.25); } 100% { opacity: .18; transform: none; } }
+@keyframes sketch { from { stroke-dashoffset: 100; fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 0; } }
+@keyframes colour { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes twinkle { 0% { opacity: 0; transform: scale(.3) rotate(-30deg); } 40% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
+
+/* De drie stappen als route: idee, plan, app */
+.idea .steps { grid-column: 1 / -1; list-style: none; counter-reset: s; margin: 24px 0 0; padding: 40px 0 0; position: relative;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid rgba(244, 241, 232, .18); }
+.idea .steps::before { content: ""; position: absolute; top: 61px; left: 22px; right: calc((100% - 64px) / 3 - 22px); border-top: 2px dashed rgba(242, 193, 78, .55); }
+.idea .steps li { counter-increment: s; position: relative; display: block; padding: 0; border: 0; }
+.idea .steps li::before {
+  content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; margin-bottom: 16px;
+  background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; position: relative;
+}
+.idea .steps b { display: block; font-weight: 700; color: #fff; font-size: 18px; }
+.idea .steps span { color: rgba(244, 241, 232, .78); font-size: 15px; }
 
 /* Over Ed */
 .about { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding: 140px 0 0; align-items: start; }
@@ -179,7 +215,12 @@ footer .copy { margin-left: auto; }
   .phone .reel img { border-radius: 22px; }
   .p-body { grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
   .product .desc { font-size: 17px; }
-  .idea { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; margin-top: 112px; border-radius: 22px; }
+  .idea { grid-template-columns: 1fr; padding: 44px 24px 36px; gap: 28px; margin-top: 112px; border-radius: 24px; }
+  .idea-art svg { max-width: 240px; }
+  .idea .steps { grid-template-columns: 1fr; gap: 22px; padding-top: 28px; }
+  .idea .steps::before { top: 50px; bottom: 60px; left: 21px; right: auto; border-top: 0; border-left: 2px dashed rgba(242, 193, 78, .55); }
+  .idea .steps li { padding-left: 64px; min-height: 44px; }
+  .idea .steps li::before { position: absolute; left: 0; top: 0; margin: 0; }
   .about { grid-template-columns: 1fr; gap: 24px; padding-top: 96px; }
   .about img { width: 120px; height: 120px; }
   .promises { grid-template-columns: 1fr; gap: 22px; margin-left: 0; padding: 48px 0 88px; }
@@ -189,6 +230,7 @@ footer .copy { margin-left: auto; }
   .item .links { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .idea-art .run * { animation: none !important; }
   .stand img { animation: none; transition: none; }
   .stand a:hover img { transform: none; }
 }

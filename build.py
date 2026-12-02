@@ -5,6 +5,7 @@ Gebruik: python3 build.py   (daarna bekijken met: python3 -m http.server 8765)
 """
 import hashlib
 import html
+import json
 import subprocess
 from pathlib import Path
 from urllib.parse import quote
@@ -22,6 +23,22 @@ PLAY = '<svg aria-hidden="true"><use href="#play"/></svg>'
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M4 2.6v18.8c0 .4.4.7.8.5l10.6-10.1L4.8 2.1c-.4-.2-.8.1-.8.5zm12.6 7.6L6.6 1.9l11.6 6.7-1.6 1.6zm0 3.6 1.6 1.6-11.6 6.7 10-8.3zm2.9-4.4 2.6 1.5c.6.4.6 1.2 0 1.6l-2.6 1.5-1.9-2.3 1.9-2.3z"/></symbol>
+</svg>"""
+
+# Telefoon waarin een app uit een schets wordt opgebouwd (idee-blok). {{title}} = naam van het voorbeeld.
+IDEA_SVG = """<svg viewBox="0 0 320 440" aria-hidden="true">
+  <g class="bulb"><circle cx="26" cy="132" r="22" class="glow"/><path d="M26 116a11 11 0 0 1 6.5 19.9c-1.4 1-2 2.3-2 3.6v2h-9v-2c0-1.3-.6-2.6-2-3.6A11 11 0 0 1 26 116z"/><path d="M22 146h8M23 150h6"/></g>
+  <rect class="phone" x="60" y="20" width="200" height="400" rx="36"/>
+  <rect class="speaker" x="136" y="34" width="48" height="8" rx="4"/>
+  <text class="app-title" x="84" y="80">{{title}}</text>
+  <rect class="blk" style="--d:0s;--c:#F2C14E" x="84" y="96" width="152" height="84" rx="14" pathLength="100"/>
+  <rect class="blk" style="--d:.25s;--c:#F29E85" x="84" y="192" width="72" height="72" rx="14" pathLength="100"/>
+  <rect class="blk" style="--d:.4s;--c:#9FD8C2" x="164" y="192" width="72" height="72" rx="14" pathLength="100"/>
+  <rect class="blk" style="--d:.55s;--c:#F4F1E8" x="84" y="280" width="152" height="12" rx="6" pathLength="100"/>
+  <rect class="blk" style="--d:.65s;--c:#C9D6CF" x="84" y="302" width="104" height="12" rx="6" pathLength="100"/>
+  <rect class="blk" style="--d:.8s;--c:#F2C14E" x="84" y="352" width="152" height="40" rx="20" pathLength="100"/>
+  <g class="badge"><circle cx="262" cy="58" r="24"/><path d="M251 58l7 7 14-15"/></g>
+  <g class="spark"><path d="M292 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M296 92l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path d="M236 16l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
 </svg>"""
 
 _sizes = {}
@@ -165,7 +182,7 @@ def home(lang):
     <div class="products">{''.join(product(k, lang) for k in g['apps'])}
     </div>
   </section>""")
-    steps = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in t["steps"])
+    steps = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in t["steps"])  # nummers via CSS
     promises = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["promises"])
     mail = f"mailto:{EMAIL}?subject={quote(t['idea_subject'])}"
     return f"""{head(lang, t['title'], t['description'], '')}
@@ -181,14 +198,35 @@ def home(lang):
 {''.join(groups)}
 
   <section class="idea" id="idea">
-    <div>
+    <div class="idea-text">
       <h2>{esc(t['idea_title'])}</h2>
       <p>{esc(t['idea_p1'])}</p>
       <p>{esc(t['idea_p2'])}</p>
-      <a class="btn big" href="{mail}">{esc(t['idea_cta'])}</a>
+      <a class="btn sun" href="{mail}">{esc(t['idea_cta'])}</a>
     </div>
+    <figure class="idea-art" data-examples="{esc(json.dumps(t['idea_examples'], ensure_ascii=False))}">
+      {IDEA_SVG.replace('{{title}}', esc(t['idea_examples'][0][1]))}
+      <figcaption>{esc(t['idea_examples'][0][0])}</figcaption>
+    </figure>
     <ol class="steps">{steps}</ol>
   </section>
+  <script>
+  (function () {{
+    var fig = document.querySelector(".idea-art"); if (!fig) return;
+    var svg = fig.querySelector("svg"), title = fig.querySelector(".app-title"), cap = fig.querySelector("figcaption");
+    var list = JSON.parse(fig.dataset.examples), i = 0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function run() {{ svg.classList.remove("run"); void svg.getBoundingClientRect(); svg.classList.add("run"); }}
+    var started = false;
+    new IntersectionObserver(function (e) {{
+      if (!e[0].isIntersecting || started) return;
+      started = true; run();
+      setInterval(function () {{
+        i = (i + 1) % list.length; title.textContent = list[i][1]; cap.textContent = list[i][0]; run();
+      }}, 5200);
+    }}, {{ threshold: .35 }}).observe(fig);
+  }})();
+  </script>
 
   <section class="about" id="about">
     <img src="/assets/ed.jpg" width="441" height="441" alt="Ed Lauwerens">
