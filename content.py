@@ -126,6 +126,7 @@ MAC = {"nl": "Mac", "en": "Mac", "de": "Mac"}
 # shots: lijst bestandsnamen in assets/shots; "{lang}" wordt "nl" (Nederlandse site) of "en" (Engels en Duits).
 APPS = {
     "siporsave": {
+        "short": "Sip or Save",  # onder het icoon bovenaan de homepage
         "name": "Sip or Save", "icon": "siporsave.png", "tint": "#EBDCDA", "kind": "phone",
         "tag": {"nl": "Bewaren, drinken of weggooien?", "en": "Keep, drink or ditch?", "de": "Lagern, trinken oder weg damit?"},
         "desc": {"nl": "Fotografeer het etiket en je weet of een wijn nog beter wordt, nu op zijn best is of over datum. Met je eigen kelder, herinneringen en een suggestie voor wat je vanavond opentrekt.",
@@ -139,6 +140,7 @@ APPS = {
         "support": PRIVACY + "/siporsave-privacy/support.html", "privacy": PRIVACY + "/siporsave-privacy/",
     },
     "leeflang": {
+        "short": "LeefLang",  # onder het icoon bovenaan de homepage
         "name": "LeefLang", "icon": "leeflang.png", "tint": "#DCE6DF", "kind": "phone",
         "tag": {"nl": "Hoe oud word jij?", "en": "How old will you get?", "de": "Wie alt wirst du?"},
         "desc": {"nl": "Veertien korte vragen, en je ziet hoe oud je naar verwachting wordt en wat stoppen met roken, meer bewegen of gezonder eten je oplevert. Op basis van cijfers van het CBS.",
@@ -153,6 +155,7 @@ APPS = {
         "support": PRIVACY + "/levensduur-privacy/support.html", "privacy": PRIVACY + "/levensduur-privacy/",
     },
     "maxi": {
+        "short": "Meterkast Maxi",  # onder het icoon bovenaan de homepage
         "name": "Meterkast Monitor Maxi", "icon": "maxi.png", "tint": "#E3DFEC", "kind": "mac",
         "tag": {"nl": "Je energie en kosten op je Mac", "en": "Your energy and costs on your Mac", "de": "Deine Energie und Kosten auf dem Mac"},
         "desc": {"nl": "Stroom, gas, water, zonnepanelen en thuisbatterijen, live en per dag, week, maand en jaar, met de kosten volgens jouw tarief.",
@@ -164,6 +167,7 @@ APPS = {
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "mini": {
+        "short": "Meterkast Mini",  # onder het icoon bovenaan de homepage
         "name": "Meterkast Monitor Mini", "icon": "mini.png", "tint": "#E3DFEC", "kind": "mac",
         "tag": {"nl": "Je meterkast in de menubalk", "en": "Your energy in the menu bar", "de": "Dein Zählerkasten in der Menüleiste"},
         "desc": {"nl": "Je verbruik, je thuisbatterijen en de stroomprijs van nu. Eén klik en je ziet wat je vandaag hebt verbruikt en wat het kost.",
@@ -175,6 +179,7 @@ APPS = {
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "stroomprijs": {
+        "short": "Stroomprijs",  # onder het icoon bovenaan de homepage
         "name": "Stroomprijs Menubalk", "icon": "stroomprijs.png", "tint": "#DCE7DA", "kind": "mac",
         "tag": {"nl": "Wat kost stroom nu?", "en": "What does electricity cost right now?", "de": "Was kostet Strom gerade?"},
         "desc": {"nl": "De dynamische stroomprijs van dit uur in je menubalk, met de goedkoopste uren van vandaag en morgen en een seintje als ze beginnen.",

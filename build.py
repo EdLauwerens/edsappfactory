@@ -3,6 +3,7 @@
 
 Gebruik: python3 build.py   (daarna bekijken met: python3 -m http.server 8765)
 """
+import hashlib
 import html
 import subprocess
 from pathlib import Path
@@ -13,6 +14,8 @@ from content import APPS, EMAIL, GROUPS, LANG_NAMES, LANGS, SITE, SUPPORT_ROWS, 
 ROOT = Path(__file__).parent
 SHOTS = ROOT / "assets" / "shots"
 esc = html.escape
+# Versie van het stijlbestand in de link, zodat browsers na een wijziging niet de oude versie blijven gebruiken.
+CSS = "/style.css?v=" + hashlib.md5((ROOT / "style.css").read_bytes()).hexdigest()[:8]
 
 APPLE = '<svg aria-hidden="true"><use href="#apple"/></svg>'
 PLAY = '<svg aria-hidden="true"><use href="#play"/></svg>'
@@ -56,7 +59,7 @@ def head(lang, title, description, path):
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{CSS}">
 <!-- Bewust zonder cookies, analyse of externe scripts of lettertypen. -->
 </head>"""
 
@@ -152,9 +155,10 @@ def home(lang):
         icons = []
         for key in g["apps"]:
             a = APPS[key]
-            icons.append(f'<a href="#{key}"><img style="--i:{i}" src="/assets/icons/{a["icon"]}" width="256" height="256" alt="{esc(a["name"])}"></a>')
+            icons.append(f'<a href="#{key}" title="{esc(a["name"])}"><img style="--i:{i}" src="/assets/icons/{a["icon"]}" width="256" height="256" alt="">'
+                         f'<span class="name">{esc(a.get("short", a["name"]))}</span></a>')
             i += 1
-        shelf.append(f'<div class="stand"><div class="icons">{"".join(icons)}</div><div class="label">{g["name"][lang]}</div></div>')
+        shelf.append(f'<div class="stand"><div class="label">{g["name"][lang]}</div><div class="icons">{"".join(icons)}</div></div>')
         groups.append(f"""
   <section class="group" id="{g['id']}">
     <div class="group-head"><h2>{g['name'][lang]}</h2><p>{esc(g['intro'][lang])}</p></div>
@@ -260,7 +264,7 @@ def chooser():
   location.replace("/" + (pick || "en") + "/" + location.hash);
 }})();
 </script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{CSS}">
 </head>
 <body><main class="wrap page"><p class="mark">Ed's <span>appFactory</span></p><p>{links}</p></main></body>
 </html>
@@ -278,7 +282,7 @@ def not_found():
 <title>404 · Ed's appFactory</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{CSS}">
 </head>
 <body><div class="wrap"><header class="top"><a class="mark" href="/">Ed's <span>appFactory</span></a></header>
 <main class="page notfound"><h1>404</h1>{parts}</main></div></body>
