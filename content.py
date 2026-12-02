@@ -138,9 +138,9 @@ APPS = {
         "short": "Sip or Save",  # onder het icoon bovenaan de homepage
         "name": "Sip or Save", "icon": "siporsave.png", "tint": "#6E1F2E", "kind": "phone",
         "tag": {"nl": "Bewaren, drinken of weggooien?", "en": "Keep, drink or ditch?", "de": "Lagern, trinken oder weg damit?"},
-        "desc": {"nl": "Fotografeer het etiket en je weet of een wijn nog beter wordt, nu op zijn best is of over datum. Met je eigen kelder, herinneringen en een suggestie voor wat je vanavond opentrekt.",
-                 "en": "Photograph the label and see whether a wine will still improve, is at its best now, or is past it. With your own cellar, reminders and a suggestion for what to open tonight.",
-                 "de": "Fotografiere das Etikett und sieh, ob ein Wein noch besser wird, jetzt am besten ist oder seine Zeit hinter sich hat. Mit deinem eigenen Weinkeller, Erinnerungen und einem Vorschlag, was du heute Abend öffnest."},
+        "desc": {"nl": "Fotografeer het etiket en je weet of een wijn nog beter wordt, nu op zijn best is of over datum. Met je eigen kelder, herinneringen en een suggestie voor wat je vanavond opentrekt bij je maaltijd.",
+                 "en": "Photograph the label and see whether a wine will still improve, is at its best now, or is past it. With your own cellar, reminders and a suggestion for what to open with tonight's meal.",
+                 "de": "Fotografiere das Etikett und sieh, ob ein Wein noch besser wird, jetzt am besten ist oder seine Zeit hinter sich hat. Mit deinem eigenen Weinkeller, Erinnerungen und einem Vorschlag, was du heute Abend zum Essen öffnest."},
         "facts": [("price", {"nl": "€ 1,99, inclusief 25 scans; extra scans los te koop", "en": "€ 1.99, 25 scans included; extra scans available", "de": "1,99 €, inklusive 25 Scans; weitere Scans erhältlich"}),
                   ("for", MOBILE)],
         "buttons": [("appstore", "https://apps.apple.com/nl/app/sip-or-save/id6825921162"),
