@@ -136,7 +136,7 @@ MAC = {"nl": "Mac", "en": "Mac", "de": "Mac"}
 APPS = {
     "siporsave": {
         "short": "Sip or Save",  # onder het icoon bovenaan de homepage
-        "name": "Sip or Save", "icon": "siporsave.png", "tint": "#EBDCDA", "kind": "phone",
+        "name": "Sip or Save", "icon": "siporsave.png", "tint": "#6E1F2E", "kind": "phone",
         "tag": {"nl": "Bewaren, drinken of weggooien?", "en": "Keep, drink or ditch?", "de": "Lagern, trinken oder weg damit?"},
         "desc": {"nl": "Fotografeer het etiket en je weet of een wijn nog beter wordt, nu op zijn best is of over datum. Met je eigen kelder, herinneringen en een suggestie voor wat je vanavond opentrekt.",
                  "en": "Photograph the label and see whether a wine will still improve, is at its best now, or is past it. With your own cellar, reminders and a suggestion for what to open tonight.",
