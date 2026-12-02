@@ -49,6 +49,10 @@ img { display: block; max-width: 100%; height: auto; }
 /* Hero */
 .hero { padding: 72px 0 0; }
 .hero h1 { font-weight: 800; font-size: clamp(56px, 10vw, 136px); line-height: .9; letter-spacing: -.055em; margin: 0 0 32px; }
+/* De kop schuift bij het openen regel voor regel omhoog, vóór de iconen inzakken (één openingsmoment). */
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero h1 .line > span { display: block; animation: rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--l) * 110ms + 60ms); }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 .hero .lede { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; color: var(--slate); max-width: 32em; margin: 0 0 72px; }
 
 /* Iconen per groep, met de groepsnaam erboven en de appnaam eronder. Bij het openen zakken ze rustig op hun plek. */
@@ -59,7 +63,7 @@ img { display: block; max-width: 100%; height: auto; }
 .stand img {
   width: 104px; height: 104px; border-radius: 23px;
   box-shadow: 0 18px 24px -18px rgba(28, 35, 41, .55);
-  animation: settle .8s cubic-bezier(.2, .9, .3, 1.12) backwards; animation-delay: calc(var(--i) * 80ms + 120ms);
+  animation: settle .8s cubic-bezier(.2, .9, .3, 1.12) backwards; animation-delay: calc(var(--i) * 80ms + 420ms);
   transition: transform .2s ease;
 }
 .stand a:hover img { transform: translateY(-4px); }
@@ -93,6 +97,20 @@ img { display: block; max-width: 100%; height: auto; }
 .reel img:first-child { margin-left: auto; }
 .reel img:last-child { margin-right: auto; }
 .phone .reel img { border-radius: 26px; }
+/* Op de telefoon: een rij die breder is dan het scherm schuift één keer even opzij, zodat je ziet dat je kunt vegen. */
+.reel.nudge img { animation: nudge 1.2s cubic-bezier(.45, 0, .2, 1); }
+@keyframes nudge { 0%, 100% { transform: none; } 40%, 55% { transform: translateX(-56px); } }
+/* Ga je met de muis over de schermen, dan schuiven ze iets uit elkaar en komen ze omhoog. */
+@media (hover: hover) and (pointer: fine) {
+  .reel img { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; }
+  .plinth:hover .reel img { transform: translateY(-8px); box-shadow: 0 34px 50px -30px rgba(28, 35, 41, .7); }
+  .plinth:hover .reel img:first-child { transform: translate(-10px, -8px); }
+  .plinth:hover .reel img:last-child { transform: translate(10px, -8px); }
+  .plinth:hover .reel img:nth-child(2) { transition-delay: 40ms; }
+  .plinth:hover .reel img:nth-child(3) { transition-delay: 80ms; }
+  .plinth:hover .reel img:nth-child(4) { transition-delay: 120ms; }
+}
+}
 .mac .reel img { height: 390px; border-radius: 14px; }
 
 /* Mac-apps: een menubalk bovenin het vlak; de schermen hangen eronder, zoals een menu dat openklapt */
@@ -103,7 +121,18 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .mb-right { display: flex; align-items: center; gap: 16px; }
 .mb-labelwrap { position: relative; display: block; }
-.mb-label { display: block; height: 44px; width: auto; max-width: none; }
+.mb-pill {
+  display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px 0 6px; border-radius: 8px; background: #050505;
+  font: 600 17px/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.mb-appicon { width: 26px; height: 26px; border-radius: 6px; margin-right: 3px; }
+.mb-pill .v { display: inline-block; font-weight: 600; }
+.mb-pill small { font-size: 12px; font-weight: 700; margin-right: -3px; }
+.mb-ico { height: 17px; width: auto; fill: currentColor; color: #fff; flex: none; }
+.mb-pill .purple { color: #C46AF5; } .mb-pill .gold { color: #EAC93A; } .mb-pill .white { color: #fff; }
+.mb-pill .red { color: #EC453B; } .mb-pill .green { color: #0AD385; }
+.mb-pill .v.tick { animation: tick .36s ease-in-out; }
+@keyframes tick { 0% { transform: none; opacity: 1; } 49% { transform: translateY(-55%); opacity: 0; } 51% { transform: translateY(55%); opacity: 0; } 100% { transform: none; opacity: 1; } }
 .mb-sys { height: 14px; width: auto; fill: #fff; color: #fff; }
 .mb-clock { font-weight: 500; white-space: nowrap; }
 .mb-note {
@@ -251,7 +280,9 @@ footer .copy { margin-left: auto; }
   .reel { gap: 14px; padding: 0 26px 10px; }
   .menubar { padding: 0 12px; height: 42px; margin-bottom: 54px; }
   .mb-app, .mb-sys { display: none; }
-  .mb-label { height: 36px; }
+  .mb-pill { height: 30px; font-size: 15px; gap: 5px; padding: 0 8px 0 5px; }
+  .mb-appicon { width: 22px; height: 22px; }
+  .mb-ico { height: 15px; }
   .reel img, .mac .reel img { height: 360px; }
   .phone .reel img { border-radius: 22px; }
   .p-body { grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
@@ -272,6 +303,9 @@ footer .copy { margin-left: auto; }
   .help-card img { width: 60px; height: 60px; border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero h1 .line > span, .mb-pill .v.tick, .reel.nudge img { animation: none; }
+  .reel img { transition: none !important; }
+  .plinth:hover .reel img { transform: none; }
   .idea-art .run * { animation: none !important; }
   .stand img { animation: none; transition: none; }
   .stand a:hover img { transform: none; }

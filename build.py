@@ -132,18 +132,78 @@ BATTERY = ('<svg class="mb-sys" viewBox="0 0 26 13" aria-hidden="true"><rect x="
            '<path d="M23.6 4.4v4.2a2.1 2.1 0 0 0 0-4.2z" fill-opacity=".45"/></svg>')
 
 
+BOLT = '<svg class="mb-ico purple" viewBox="0 0 12 18" aria-hidden="true"><path d="M7.4 0 0 10.4h5L3.8 18 12 6.9H6.9z"/></svg>'
+BATT = ('<svg class="mb-ico" viewBox="0 0 30 15" aria-hidden="true"><rect x="1" y="1" width="24.5" height="13" rx="4" fill="none" '
+        'stroke="currentColor" stroke-width="1.6"/><rect x="3.4" y="3.4" width="8.6" height="8.2" rx="2"/><path d="M27.2 5.2v4.6a2.4 2.4 0 0 0 0-4.6z"/></svg>')
+DOWN = ('<svg class="mb-ico green" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" '
+        'stroke-width="1.8"/><path d="M10 5.2v8.4M6.4 10.2 10 13.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="1.9" '
+        'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+# Waarden in het menubalk-label; de eerste staat er bij het laden, daarna verspringen ze af en toe (zoals echt).
+MB_VALUES = {
+    "nl": {"kw": ["0,8 kW", "0,9 kW", "1,2 kW", "0,7 kW"], "pct": ["35%", "36%", "37%", "38%"],
+           "eur": ["€ 0,42", "€ 0,41", "€ 0,43", "€ 0,42"], "now": ["€ 0,59", "€ 0,57", "€ 0,61", "€ 0,55"], "h": "2u"},
+    "en": {"kw": ["0.8 kW", "0.9 kW", "1.2 kW", "0.7 kW"], "pct": ["35%", "36%", "37%", "38%"],
+           "eur": ["€0.42", "€0.41", "€0.43", "€0.42"], "now": ["€0.59", "€0.57", "€0.61", "€0.55"], "h": "2h"},
+}
+
+
+def live(cls, values):
+    return f'<b class="v {cls}" data-seq="{esc("|".join(values))}">{esc(values[0])}</b>'
+
+
 def menubar(a, lang):
-    """Een Mac-menubalk bovenin het vlak, met het label van de app en de klok; de schermen hangen eronder."""
-    if not a.get("menubar"):
+    """Een Mac-menubalk bovenin het vlak, met het label van de app (in HTML, zodat de cijfers kunnen verspringen) en de klok."""
+    kind = a.get("menubar")
+    if not kind:
         return ""
-    t = T[lang]
-    f = shot_file(a["menubar"], lang)
-    w, h = size(SHOTS / f)
+    t, v = T[lang], MB_VALUES["nl" if lang == "nl" else "en"]
+    icon = f'<img class="mb-appicon" src="/assets/icons/{a["icon"]}" width="256" height="256" alt="">'
+    if kind == "meter":
+        body = f'{BOLT}{live("purple", v["kw"])}{BATT}{live("white", v["pct"])}{live("gold", v["eur"])}'
+    else:
+        body = (f'{live("red", v["now"])}{DOWN}<b class="v green">03:00</b>'
+                f'{DOWN}<small class="green">{v["h"]}</small><b class="v green">03–05</b>')
     return (f'<div class="menubar"><span class="mb-app">{esc(a.get("short", a["name"]))}</span>'
-            f'<span class="mb-right"><span class="mb-labelwrap"><img class="mb-label" src="/assets/shots/{f}" width="{w}" height="{h}" '
-            f'alt="{esc(t["menubar_alt"])} {esc(a["name"])}"><span class="mb-note">{esc(t["menubar_note"])}</span></span>'
+            f'<span class="mb-right"><span class="mb-labelwrap"><span class="mb-pill" role="img" '
+            f'aria-label="{esc(t["menubar_alt"])} {esc(a["name"])}">{icon}{body}</span>'
+            f'<span class="mb-note">{esc(t["menubar_note"])}</span></span>'
             f'{WIFI}{BATTERY}<span class="mb-clock">{esc(t["clock"])}</span></span></div>')
 
+
+# Menubalk-cijfers die af en toe verspringen, en een duwtje bij een rij schermen die breder is dan het scherm.
+LIVE_JS = """  <script>
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Menubalk: af en toe verspringt een waarde, zoals in het echt.
+    var vals = [].slice.call(document.querySelectorAll(".mb-pill .v[data-seq]"));
+    vals.forEach(function (el) { el._seq = el.dataset.seq.split("|"); el._i = 0; });
+    var visible = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
+    });
+    vals.forEach(function (el) { io.observe(el); });
+    setInterval(function () {
+      var list = vals.filter(function (el) { return visible.has(el); });
+      if (!list.length) return;
+      var el = list[Math.floor(Math.random() * list.length)];
+      el._i = (el._i + 1) % el._seq.length;
+      el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+      setTimeout(function () { el.textContent = el._seq[el._i]; }, 180);
+    }, 2600);
+    // Telefoon: een rij schermen die breder is dan het scherm geeft één keer een klein duwtje.
+    var reels = [].slice.call(document.querySelectorAll(".reel"));
+    var nudge = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var r = e.target;
+        if (!e.isIntersecting || r.scrollWidth - r.clientWidth < 24 || r.scrollLeft > 0) return;
+        nudge.unobserve(r);
+        setTimeout(function () { r.classList.add("nudge"); }, 300);
+      });
+    }, { threshold: .6 });
+    reels.forEach(function (r) { nudge.observe(r); });
+  })();
+  </script>"""
 
 def product(key, lang):
     a, t = APPS[key], T[lang]
@@ -212,7 +272,7 @@ def home(lang):
 {header(lang, '')}
 
   <section class="hero" id="apps">
-    <h1>{t['hero_title']}</h1>
+    <h1>{' '.join(f'<span class="line"><span style="--l:{n}">{part}</span></span>' for n, part in enumerate(t['hero_title'].split('<br>')))}</h1>
     <p class="lede">{esc(t['hero_lede'])}</p>
     <div class="shelf">{''.join(shelf)}</div>
   </section>
@@ -248,6 +308,7 @@ def home(lang):
     }}, {{ threshold: .35 }}).observe(fig);
   }})();
   </script>
+{LIVE_JS}
 
   <section class="about" id="about">
     <img src="/assets/ed.jpg" width="441" height="441" alt="Ed Lauwerens">

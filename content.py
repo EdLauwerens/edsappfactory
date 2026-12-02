@@ -177,7 +177,7 @@ APPS = {
         "support": PRIVACY + "/levensduur-privacy/support.html", "privacy": PRIVACY + "/levensduur-privacy/",
     },
     "maxi": {
-        "menubar": "menubar-maxi-{lang}.png",  # het label in de menubalk van de Mac
+        "menubar": "meter",  # label in de Mac-menubalk: stroom, batterij, prijs
         "card": "#3D3461",  # kleur van de kaart op de supportpagina
         "short": "Meterkast Maxi",  # onder het icoon bovenaan de homepage
         "name": "Meterkast Monitor Maxi", "icon": "maxi.png", "tint": "#E3DFEC", "kind": "mac",
@@ -191,7 +191,7 @@ APPS = {
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "mini": {
-        "menubar": "menubar-mini-{lang}.png",  # het label in de menubalk van de Mac
+        "menubar": "meter",  # label in de Mac-menubalk: stroom, batterij, prijs
         "card": "#3D3461",  # kleur van de kaart op de supportpagina
         "short": "Meterkast Mini",  # onder het icoon bovenaan de homepage
         "name": "Meterkast Monitor Mini", "icon": "mini.png", "tint": "#E3DFEC", "kind": "mac",
@@ -205,7 +205,7 @@ APPS = {
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "stroomprijs": {
-        "menubar": "menubar-stroomprijs-{lang}.png",  # het label in de menubalk van de Mac
+        "menubar": "price",  # label in de Mac-menubalk: prijs nu, goedkoopste uur en blok
         "card": "#263139",  # kleur van de kaart op de supportpagina
         "short": "Stroomprijs",  # onder het icoon bovenaan de homepage
         "name": "Stroomprijs Menubalk", "icon": "stroomprijs.png", "tint": "#DCE7DA", "kind": "mac",
