@@ -41,6 +41,7 @@ T = {
                      ("Gemaakt in Nederland", "Door één maker, met support van diezelfde maker.")],
         "ask_title": "Vraag?", "ask_text": "Mail me gerust. Ik lees alles zelf.", "ask_cta": "Mail me", "ask_subject": "Vraag over een app",
         "lede_short": "Kies je app voor hulp, veelgestelde vragen en de privacyverklaring.",
+        "menubar_note": "Altijd in je menubalk", "menubar_alt": "Menubalk met", "clock": "di 9:41",
         "support_title": "Support en privacy",
         "support_lede": "Kies je app voor hulp, veelgestelde vragen en de privacyverklaring. Staat je vraag er niet bij? Mail me op",
         "footer_support": "Support en privacy",
@@ -74,6 +75,7 @@ T = {
                      ("Made in the Netherlands", "By one maker, with support from that same maker.")],
         "ask_title": "A question?", "ask_text": "Just email me. I read everything myself.", "ask_cta": "Email me", "ask_subject": "A question about an app",
         "lede_short": "Choose your app for help, frequently asked questions and the privacy policy.",
+        "menubar_note": "Always in your menu bar", "menubar_alt": "Menu bar with", "clock": "Tue 9:41",
         "support_title": "Support and privacy",
         "support_lede": "Choose your app for help, frequently asked questions and the privacy policy. Can't find your question? Email me at",
         "footer_support": "Support and privacy",
@@ -107,6 +109,7 @@ T = {
                      ("Gemacht in den Niederlanden", "Von einem Entwickler, mit Support vom selben Entwickler.")],
         "ask_title": "Eine Frage?", "ask_text": "Schreib mir einfach. Ich lese alles selbst.", "ask_cta": "Schreib mir", "ask_subject": "Frage zu einer App",
         "lede_short": "Wähle deine App für Hilfe, häufige Fragen und die Datenschutzerklärung.",
+        "menubar_note": "Immer in deiner Menüleiste", "menubar_alt": "Menüleiste mit", "clock": "Di. 9:41",
         "support_title": "Support und Datenschutz",
         "support_lede": "Wähle deine App für Hilfe, häufige Fragen und die Datenschutzerklärung. Deine Frage ist nicht dabei? Schreib mir an",
         "footer_support": "Support und Datenschutz",
@@ -174,6 +177,7 @@ APPS = {
         "support": PRIVACY + "/levensduur-privacy/support.html", "privacy": PRIVACY + "/levensduur-privacy/",
     },
     "maxi": {
+        "menubar": "menubar-maxi-{lang}.png",  # het label in de menubalk van de Mac
         "card": "#3D3461",  # kleur van de kaart op de supportpagina
         "short": "Meterkast Maxi",  # onder het icoon bovenaan de homepage
         "name": "Meterkast Monitor Maxi", "icon": "maxi.png", "tint": "#E3DFEC", "kind": "mac",
@@ -187,6 +191,7 @@ APPS = {
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "mini": {
+        "menubar": "menubar-mini-{lang}.png",  # het label in de menubalk van de Mac
         "card": "#3D3461",  # kleur van de kaart op de supportpagina
         "short": "Meterkast Mini",  # onder het icoon bovenaan de homepage
         "name": "Meterkast Monitor Mini", "icon": "mini.png", "tint": "#E3DFEC", "kind": "mac",
@@ -200,6 +205,7 @@ APPS = {
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "stroomprijs": {
+        "menubar": "menubar-stroomprijs-{lang}.png",  # het label in de menubalk van de Mac
         "card": "#263139",  # kleur van de kaart op de supportpagina
         "short": "Stroomprijs",  # onder het icoon bovenaan de homepage
         "name": "Stroomprijs Menubalk", "icon": "stroomprijs.png", "tint": "#DCE7DA", "kind": "mac",

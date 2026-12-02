@@ -124,6 +124,27 @@ def shot_file(name, lang):
     return name.replace("{lang}", "nl" if lang == "nl" else "en")
 
 
+WIFI = ('<svg class="mb-sys" viewBox="0 0 20 14" aria-hidden="true"><path d="M10 13.2l2.2-2.6a3.4 3.4 0 0 0-4.4 0z"/>'
+        '<path d="M4.6 7.9l1.5 1.8a6 6 0 0 1 7.8 0l1.5-1.8a8.4 8.4 0 0 0-10.8 0z"/>'
+        '<path d="M1.4 4.6l1.5 1.8a10.9 10.9 0 0 1 14.2 0l1.5-1.8a13.3 13.3 0 0 0-17.2 0z"/></svg>')
+BATTERY = ('<svg class="mb-sys" viewBox="0 0 26 13" aria-hidden="true"><rect x=".7" y=".7" width="21.6" height="11.6" rx="3.2" '
+           'fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="18.2" height="8.2" rx="1.8"/>'
+           '<path d="M23.6 4.4v4.2a2.1 2.1 0 0 0 0-4.2z" fill-opacity=".45"/></svg>')
+
+
+def menubar(a, lang):
+    """Een Mac-menubalk bovenin het vlak, met het label van de app en de klok; de schermen hangen eronder."""
+    if not a.get("menubar"):
+        return ""
+    t = T[lang]
+    f = shot_file(a["menubar"], lang)
+    w, h = size(SHOTS / f)
+    return (f'<div class="menubar"><span class="mb-app">{esc(a.get("short", a["name"]))}</span>'
+            f'<span class="mb-right"><span class="mb-labelwrap"><img class="mb-label" src="/assets/shots/{f}" width="{w}" height="{h}" '
+            f'alt="{esc(t["menubar_alt"])} {esc(a["name"])}"><span class="mb-note">{esc(t["menubar_note"])}</span></span>'
+            f'{WIFI}{BATTERY}<span class="mb-clock">{esc(t["clock"])}</span></span></div>')
+
+
 def product(key, lang):
     a, t = APPS[key], T[lang]
     shots = []
@@ -152,7 +173,7 @@ def product(key, lang):
       <article class="product {a['kind']}" id="{key}" style="--tint:{a['tint']}">
         <header class="p-head"><img src="/assets/icons/{a['icon']}" width="256" height="256" alt="">
           <div><h3>{esc(a['name'])}</h3><p class="tag">{esc(a['tag'][lang])}</p></div></header>
-        <div class="plinth"><div class="reel" tabindex="0" role="group" aria-label="{esc(t['shots_label'])} {esc(a['name'])}">{''.join(shots)}</div></div>
+        <div class="plinth">{menubar(a, lang)}<div class="reel" tabindex="0" role="group" aria-label="{esc(t['shots_label'])} {esc(a['name'])}">{''.join(shots)}</div></div>
         <div class="p-body">
           <p class="desc">{esc(a['desc'][lang])}</p>
           <div class="p-side">

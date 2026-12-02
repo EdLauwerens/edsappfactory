@@ -95,6 +95,25 @@ img { display: block; max-width: 100%; height: auto; }
 .phone .reel img { border-radius: 26px; }
 .mac .reel img { height: 390px; border-radius: 14px; }
 
+/* Mac-apps: een menubalk bovenin het vlak; de schermen hangen eronder, zoals een menu dat openklapt */
+.mac .plinth { padding-top: 0; }
+.menubar {
+  display: flex; justify-content: space-between; align-items: center; height: 50px; padding: 0 18px 0 24px;
+  background: #323232; color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 62px;
+}
+.mb-right { display: flex; align-items: center; gap: 16px; }
+.mb-labelwrap { position: relative; display: block; }
+.mb-label { display: block; height: 44px; width: auto; max-width: none; }
+.mb-sys { height: 14px; width: auto; fill: #fff; color: #fff; }
+.mb-clock { font-weight: 500; white-space: nowrap; }
+.mb-note {
+  position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+  background: #F2C14E; color: var(--ink); font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+}
+.mb-note::before {
+  content: ""; position: absolute; top: -6px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: #F2C14E;
+}
+
 .p-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; margin-top: 30px; }
 .product .desc { margin: 0; font-size: 18px; max-width: 34em; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; margin: 0 0 22px; font-size: 15px; }
@@ -230,6 +249,9 @@ footer .copy { margin-left: auto; }
   .p-head img { width: 60px; height: 60px; border-radius: 14px; }
   .plinth { border-radius: 22px; padding: 26px 0; }
   .reel { gap: 14px; padding: 0 26px 10px; }
+  .menubar { padding: 0 12px; height: 42px; margin-bottom: 54px; }
+  .mb-app, .mb-sys { display: none; }
+  .mb-label { height: 36px; }
   .reel img, .mac .reel img { height: 360px; }
   .phone .reel img { border-radius: 22px; }
   .p-body { grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
