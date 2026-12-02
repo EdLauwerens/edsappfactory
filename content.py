@@ -159,7 +159,7 @@ APPS = {
                   ("language", {"nl": "Nederlands", "en": "Dutch", "de": "Niederländisch"})],
         "buttons": [("appstore", "https://apps.apple.com/nl/app/leeflang/id6817483549"),
                     ("play", "https://play.google.com/store/apps/details?id=nl.appfactory.leeflang")],
-        "shots": ["leeflang-1.jpg", "leeflang-2.jpg", "leeflang-3.jpg"],
+        "shots": ["leeflang-0.jpg", "leeflang-1.jpg", "leeflang-2.jpg", "leeflang-3.jpg"],
         "website": PRIVACY + "/leeflang/",
         "support": PRIVACY + "/levensduur-privacy/support.html", "privacy": PRIVACY + "/levensduur-privacy/",
     },
