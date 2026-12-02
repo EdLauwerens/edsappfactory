@@ -103,7 +103,7 @@ def header(lang, path):
 def footer(lang):
     t = T[lang]
     return f"""<footer><div class="wrap">
-  <b>Ed's appFactory</b>
+  <a class="foot-mark" href="/{lang}/">Ed's appFactory</a>
   <a href="/{lang}/#apps">{t['nav_apps']}</a>
   <a href="/{lang}/#idea">{t['nav_idea']}</a>
   <a href="/{lang}/support.html">{t['footer_support']}</a>
