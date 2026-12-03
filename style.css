@@ -38,22 +38,47 @@ img { display: block; max-width: 100%; height: auto; }
 .top { display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .mark { text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -.015em; margin: 0; }
 .mark span { font-weight: 400; }
-.top nav { display: flex; align-items: center; gap: 30px; font-size: 15px; }
-.nav-link { text-decoration: none; color: var(--slate); }
-.nav-link:hover { color: var(--ink); }
-.lang { display: flex; gap: 2px; background: var(--fjord-2); border-radius: 999px; padding: 3px; }
-.lang a { font-weight: 500; font-size: 13px; line-height: 1; text-decoration: none; color: var(--slate); padding: 8px 10px; border-radius: 999px; }
-.lang a:hover { color: var(--ink); }
-.lang a[aria-current] { background: var(--white); color: var(--ink); }
+.top nav { display: flex; align-items: center; gap: 30px; font-size: 16px; font-weight: 500; }
+.nav-link { text-decoration: none; color: var(--ink); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.nav-link:hover { text-decoration-line: underline; text-decoration-color: var(--pine); }
+.lang { display: flex; gap: 2px; background: var(--white); border-radius: 999px; padding: 3px; box-shadow: inset 0 0 0 1px var(--line); }
+.lang a { font-weight: 600; font-size: 13px; line-height: 1; text-decoration: none; color: var(--ink); padding: 9px 11px; border-radius: 999px; }
+.lang a:hover { background: var(--fjord-2); }
+.lang a[aria-current] { background: var(--pine); color: var(--white); }
 
 /* Hero */
-.hero { padding: 72px 0 0; }
-.hero h1 { font-weight: 800; font-size: clamp(56px, 10vw, 136px); line-height: .9; letter-spacing: -.055em; margin: 0 0 32px; }
+.hero { padding: 64px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr auto; column-gap: 48px; }
+.hero h1, .hero .lede { grid-column: 1; align-self: start; }
+.hero .shelf { grid-column: 1 / -1; }
+.hero h1 { font-weight: 800; font-size: clamp(56px, 7.6vw, 108px); line-height: .9; letter-spacing: -.055em; margin: 0 0 32px; }
 /* De kop schuift bij het openen regel voor regel omhoog, vóór de iconen inzakken (één openingsmoment). */
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .hero h1 .line > span { display: block; animation: rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--l) * 110ms + 60ms); }
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 .hero .lede { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; color: var(--slate); max-width: 32em; margin: 0 0 72px; }
+
+/* Rechts naast de kop: de echte apps als op een werkbank. Ze vallen samen met de iconen op hun plek; daarna leeft alleen de menubalk. */
+.showcase { grid-column: 2; grid-row: 1 / span 2; position: relative; min-height: 470px; margin: 8px 0 64px; }
+.sc-phone {
+  position: absolute; display: block; padding: 14px; border-radius: 30px; background: var(--tint);
+  box-shadow: 0 30px 40px -28px rgba(28, 35, 41, .6);
+  animation: settle .9s cubic-bezier(.2, .9, .3, 1.12) backwards; transition: transform .3s ease;
+}
+.sc-phone img { width: 166px; border-radius: 19px; }
+.sc-1 { left: 18px; top: 26px; rotate: -6deg; animation-delay: 380ms; }
+.sc-2 { right: 6px; top: 0; rotate: 4deg; animation-delay: 500ms; }
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover .sc-1 { transform: translate(-8px, -4px); }
+  .showcase:hover .sc-2 { transform: translate(8px, -6px); }
+}
+.sc-bar {
+  position: absolute; left: -14px; right: -6px; bottom: 0; display: flex; align-items: center; justify-content: flex-end; gap: 14px;
+  height: 52px; padding: 0 16px 0 10px; border-radius: 14px; background: #323232; color: #fff; font-size: 14px;
+  box-shadow: 0 24px 30px -22px rgba(28, 35, 41, .7);
+  animation: settle .8s cubic-bezier(.2, .9, .3, 1.12) backwards; animation-delay: 760ms;
+}
+.sc-bar .mb-pill { margin-right: auto; }
+.sc-bar .mb-sys:first-of-type { display: none; }
 
 /* Iconen per groep, met de groepsnaam erboven en de appnaam eronder. Bij het openen zakken ze rustig op hun plek. */
 .shelf { display: flex; flex-wrap: wrap; gap: 32px 64px; }
@@ -109,7 +134,6 @@ img { display: block; max-width: 100%; height: auto; }
   .plinth:hover .reel img:nth-child(2) { transition-delay: 40ms; }
   .plinth:hover .reel img:nth-child(3) { transition-delay: 80ms; }
   .plinth:hover .reel img:nth-child(4) { transition-delay: 120ms; }
-}
 }
 .mac .reel img { height: 390px; border-radius: 14px; }
 
@@ -262,6 +286,10 @@ footer .copy { margin-left: auto; }
 .notfound h2 { font-size: 24px; margin: 32px 0 4px; letter-spacing: -.02em; }
 .notfound p { color: var(--slate); margin: 0; }
 
+@media (max-width: 1019px) {
+  .hero { display: block; }
+  .showcase { display: none; }
+}
 @media (max-width: 900px) {
   .wrap { padding: 0 22px; }
   .nav-link { display: none; }
@@ -307,6 +335,7 @@ footer .copy { margin-left: auto; }
   .reel img { transition: none !important; }
   .plinth:hover .reel img { transform: none; }
   .idea-art .run * { animation: none !important; }
-  .stand img { animation: none; transition: none; }
+  .stand img, .sc-phone, .sc-bar { animation: none; transition: none; }
+  .showcase:hover .sc-phone { transform: none; }
   .stand a:hover img { transform: none; }
 }

@@ -152,21 +152,26 @@ def live(cls, values):
     return f'<b class="v {cls}" data-seq="{esc("|".join(values))}">{esc(values[0])}</b>'
 
 
-def menubar(a, lang):
-    """Een Mac-menubalk bovenin het vlak, met het label van de app (in HTML, zodat de cijfers kunnen verspringen) en de klok."""
-    kind = a.get("menubar")
-    if not kind:
-        return ""
-    t, v = T[lang], MB_VALUES["nl" if lang == "nl" else "en"]
+def pill(a, lang):
+    """Het label van een Mac-app in de menubalk (HTML, zodat de cijfers kunnen verspringen)."""
+    kind, t, v = a["menubar"], T[lang], MB_VALUES["nl" if lang == "nl" else "en"]
     icon = f'<img class="mb-appicon" src="/assets/icons/{a["icon"]}" width="256" height="256" alt="">'
     if kind == "meter":
         body = f'{BOLT}{live("purple", v["kw"])}{BATT}{live("white", v["pct"])}{live("gold", v["eur"])}'
     else:
         body = (f'{live("red", v["now"])}{DOWN}<b class="v green">03:00</b>'
                 f'{DOWN}<small class="green">{v["h"]}</small><b class="v green">03–05</b>')
+    return (f'<span class="mb-pill" role="img" aria-label="{esc(t["menubar_alt"])} {esc(a["name"])}">'
+            f'{icon}{body}</span>')
+
+
+def menubar(a, lang):
+    """Een Mac-menubalk bovenin het vlak, met het label van de app en de klok."""
+    if not a.get("menubar"):
+        return ""
+    t = T[lang]
     return (f'<div class="menubar"><span class="mb-app">{esc(a.get("short", a["name"]))}</span>'
-            f'<span class="mb-right"><span class="mb-labelwrap"><span class="mb-pill" role="img" '
-            f'aria-label="{esc(t["menubar_alt"])} {esc(a["name"])}">{icon}{body}</span>'
+            f'<span class="mb-right"><span class="mb-labelwrap">{pill(a, lang)}'
             f'<span class="mb-note">{esc(t["menubar_note"])}</span></span>'
             f'{WIFI}{BATTERY}<span class="mb-clock">{esc(t["clock"])}</span></span></div>')
 
@@ -245,6 +250,20 @@ def product(key, lang):
       </article>"""
 
 
+def showcase(lang):
+    """Rechts naast de kop: de echte apps door elkaar, als op een werkbank. Twee telefoons en een Mac-menubalk die leeft."""
+    t = T[lang]
+    def phone(key, n):
+        a = APPS[key]
+        f = shot_file(a["shots"][0], lang)
+        w, h = size(SHOTS / f)
+        return (f'<a class="sc-phone sc-{n}" href="#{key}" style="--tint:{a["tint"]}" tabindex="-1">'
+                f'<img src="/assets/shots/{f}" width="{w}" height="{h}" loading="lazy" alt=""></a>')
+    return (f'<div class="showcase" aria-hidden="true">{phone("leeflang", 1)}{phone("siporsave", 2)}'
+            f'<div class="sc-bar">{pill(APPS["maxi"], lang)}{WIFI}{BATTERY}'
+            f'<span class="mb-clock">{esc(t["clock"])}</span></div></div>')
+
+
 def home(lang):
     t = T[lang]
     shelf, groups = [], []
@@ -274,6 +293,7 @@ def home(lang):
   <section class="hero" id="apps">
     <h1>{' '.join(f'<span class="line"><span style="--l:{n}">{part}</span></span>' for n, part in enumerate(t['hero_title'].split('<br>')))}</h1>
     <p class="lede">{esc(t['hero_lede'])}</p>
+    {showcase(lang)}
     <div class="shelf">{''.join(shelf)}</div>
   </section>
 {''.join(groups)}
