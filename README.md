@@ -29,5 +29,5 @@ Lokaal bekijken: `python3 -m http.server 8765` in deze map, dan http://localhost
 - Support- en privacypagina's staan nog op de oude GitHub Pages-adressen; later eventueel verhuizen.
 
 ## Domeinen
-edsappfactory.nl en edsappfactory.eu (OVHcloud). Nog doen: DNS naar GitHub Pages, .eu doorsturen naar .nl.
+edsappfactory.nl (GitHub Pages met eigen domein, https). edsappfactory.eu stuurt door naar edsappfactory.nl.
 Let op: deze map wordt in zijn geheel gepubliceerd (ook dit bestand); zet hier niets privés in.
