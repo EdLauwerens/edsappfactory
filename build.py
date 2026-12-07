@@ -222,7 +222,10 @@ def product(key, lang):
     btns = []
     for kind, url in a["buttons"]:
         if kind == "play":
-            btns.append(f'<a class="btn alt" href="{url}">{PLAY}Google Play</a>')
+            if url:
+                btns.append(f'<a class="btn alt" href="{url}">{PLAY}Google Play</a>')
+            else:
+                btns.append(f'<span class="btn soon">{PLAY}Google Play: {t["soon"].lower()}</span>')
         else:
             label = "App Store" if kind == "appstore" else "Mac App Store"
             if url:

@@ -124,11 +124,11 @@ GROUPS = [
      "intro": {"nl": "Weten wat er in je kelder ligt, en wanneer je het moet opdrinken.",
                "en": "Know what's in your cellar, and when to drink it.",
                "de": "Wissen, was in deinem Keller liegt, und wann du es trinken solltest."}},
-    {"id": "health", "apps": ["leeflang"],
+    {"id": "health", "apps": ["leeflang", "laengerleben"],
      "name": {"nl": "Gezond leven", "en": "Healthy living", "de": "Gesund leben"},
-     "intro": {"nl": "Inzicht in je gezondheid en levensduur, op basis van echte cijfers. Meer LeefLang-apps zijn onderweg.",
-               "en": "Insight into your health and lifespan, based on real figures. More LeefLang apps are on the way.",
-               "de": "Einblick in deine Gesundheit und Lebenserwartung, auf Basis echter Zahlen. Weitere LeefLang-Apps sind unterwegs."}},
+     "intro": {"nl": "Inzicht in je gezondheid en levensduur, op basis van echte cijfers. LeefLang voor Nederland, LängerLeben voor Duitsland en Oostenrijk.",
+               "en": "Insight into your health and lifespan, based on real figures. LeefLang for the Netherlands, LängerLeben for Germany and Austria.",
+               "de": "Einblick in deine Gesundheit und Lebenserwartung, auf Basis amtlicher Zahlen. LeefLang für die Niederlande, LängerLeben für Deutschland und Österreich."}},
     {"id": "energy", "apps": ["maxi", "mini", "stroomprijs"],
      "name": {"nl": "Energie", "en": "Energy", "de": "Energie"},
      "intro": {"nl": "Zien wat je verbruikt en wat stroom kost, voor iedereen met een dynamisch contract of een HomeWizard P1-meter. Allemaal voor de Mac.",
@@ -175,6 +175,25 @@ APPS = {
         "extra_links": [({"nl": "Waarop is dit gebaseerd?", "en": "What is it based on? (in Dutch)", "de": "Worauf basiert das? (auf Niederländisch)"},
                          PRIVACY + "/leeflang/berekening.html")],
         "support": PRIVACY + "/levensduur-privacy/support.html", "privacy": PRIVACY + "/levensduur-privacy/",
+    },
+    "laengerleben": {
+        # Duitse/Oostenrijkse versie van LeefLang. Teksten zonder belofte: steeds "schatting"/"laut Schätzung".
+        "card": "#3A5874",  # kleur van de kaart op de supportpagina
+        "short": "LängerLeben",  # onder het icoon bovenaan de homepage
+        "name": "LängerLeben", "icon": "laengerleben.png", "tint": "#3A5874", "kind": "phone",
+        "tag": {"nl": "LeefLang voor Duitsland en Oostenrijk", "en": "LeefLang for Germany and Austria", "de": "Wie alt wirst du? Für Deutschland und Österreich"},
+        "desc": {"nl": "Vijftien korte vragen, en je ziet een schatting van hoe oud je wordt en wat stoppen met roken, meer bewegen of gezonder eten kan uitmaken. In het Duits, op basis van de sterftetafels van Destatis en Statistik Austria.",
+                 "en": "Fifteen short questions give an estimate of your lifespan and of what quitting smoking, moving more or eating better could change. In German, based on life tables from Destatis and Statistik Austria.",
+                 "de": "Fünfzehn kurze Fragen, und du siehst laut Schätzung, wie alt du wirst und was Rauchstopp, mehr Bewegung oder gesünderes Essen ausmachen können. Auf Basis der Sterbetafeln von Destatis und Statistik Austria."},
+        "facts": [("price", {"nl": "€ 0,99", "en": "€ 0.99", "de": "0,99 €"}), ("for", MOBILE),
+                  ("language", {"nl": "Duits", "en": "German", "de": "Deutsch"})],
+        # Links invullen zodra de app in de winkels staat.
+        "buttons": [("appstore", None), ("play", None)],
+        "shots": ["laengerleben-0.jpg", "laengerleben-1.jpg", "laengerleben-2.jpg", "laengerleben-3.jpg"],
+        "website": PRIVACY + "/leeflang/de/",
+        "extra_links": [({"nl": "Waarop is dit gebaseerd? (in het Duits)", "en": "What is it based on? (in German)", "de": "Worauf basiert das?"},
+                         PRIVACY + "/leeflang/de/berechnung.html")],
+        "support": PRIVACY + "/levensduur-privacy/de/support.html", "privacy": PRIVACY + "/levensduur-privacy/de/",
     },
     "maxi": {
         "menubar": "meter",  # label in de Mac-menubalk: stroom, batterij, prijs
