@@ -162,7 +162,7 @@ APPS = {
         "card": "#456A5A",  # kleur van de kaart op de supportpagina
         "short": "LeefLang",  # onder het icoon bovenaan de homepage
         "name": "LeefLang", "icon": "leeflang.png", "tint": "#456A5A", "kind": "phone",
-        "tag": {"nl": "Hoe oud word jij?", "en": "How old will you get?", "de": "Wie alt wirst du?"},
+        "tag": {"nl": "Hoe oud word jij? Voor Nederland", "en": "How old will you get? For the Netherlands", "de": "Wie alt wirst du? Für die Niederlande"},
         "desc": {"nl": "Veertien korte vragen, en je ziet hoe oud je naar verwachting wordt en wat stoppen met roken, meer bewegen of gezonder eten je oplevert. Op basis van cijfers van het CBS.",
                  "en": "Fourteen short questions show your expected lifespan and what quitting smoking, moving more or eating better could add. Based on Statistics Netherlands (CBS) data.",
                  "de": "Vierzehn kurze Fragen zeigen, wie alt du voraussichtlich wirst und was dir Rauchstopp, mehr Bewegung oder gesünderes Essen bringen. Auf Basis niederländischer Statistiken (CBS)."},
@@ -181,7 +181,7 @@ APPS = {
         "card": "#3A5874",  # kleur van de kaart op de supportpagina
         "short": "LängerLeben",  # onder het icoon bovenaan de homepage
         "name": "LängerLeben", "icon": "laengerleben.png", "tint": "#3A5874", "kind": "phone",
-        "tag": {"nl": "LeefLang voor Duitsland en Oostenrijk", "en": "LeefLang for Germany and Austria", "de": "Wie alt wirst du? Für Deutschland und Österreich"},
+        "tag": {"nl": "Hoe oud word jij? Voor Duitsland en Oostenrijk", "en": "How old will you get? For Germany and Austria", "de": "Wie alt wirst du? Für Deutschland und Österreich"},
         "desc": {"nl": "Vijftien korte vragen, en je ziet een schatting van hoe oud je wordt en wat stoppen met roken, meer bewegen of gezonder eten kan uitmaken. In het Duits, op basis van de sterftetafels van Destatis en Statistik Austria.",
                  "en": "Fifteen short questions give an estimate of your lifespan and of what quitting smoking, moving more or eating better could change. In German, based on life tables from Destatis and Statistik Austria.",
                  "de": "Fünfzehn kurze Fragen, und du siehst laut Schätzung, wie alt du wirst und was Rauchstopp, mehr Bewegung oder gesünderes Essen ausmachen können. Auf Basis der Sterbetafeln von Destatis und Statistik Austria."},
