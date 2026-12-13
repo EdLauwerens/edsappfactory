@@ -187,8 +187,8 @@ APPS = {
                  "de": "Fünfzehn kurze Fragen, und du siehst laut Schätzung, wie alt du wirst und was Rauchstopp, mehr Bewegung oder gesünderes Essen ausmachen können. Auf Basis der Sterbetafeln von Destatis und Statistik Austria."},
         "facts": [("price", {"nl": "€ 0,99", "en": "€ 0.99", "de": "0,99 €"}), ("for", MOBILE),
                   ("language", {"nl": "Duits", "en": "German", "de": "Deutsch"})],
-        # Links invullen zodra de app in de winkels staat.
-        "buttons": [("appstore", None), ("play", None)],
+        "buttons": [("appstore", "https://apps.apple.com/de/app/l%C3%A4ngerleben/id6843982443"),
+                    ("play", "https://play.google.com/store/apps/details?id=nl.appfactory.leeflang.dach")],
         "shots": ["laengerleben-0.jpg", "laengerleben-1.jpg", "laengerleben-2.jpg", "laengerleben-3.jpg"],
         "website": PRIVACY + "/leeflang/de/",
         "extra_links": [({"nl": "Waarop is dit gebaseerd? (in het Duits)", "en": "What is it based on? (in German)", "de": "Worauf basiert das?"},
