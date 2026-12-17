@@ -129,7 +129,7 @@ GROUPS = [
      "intro": {"nl": "Inzicht in je gezondheid en levensduur, op basis van echte cijfers. LeefLang voor Nederland, LängerLeben voor Duitsland en Oostenrijk.",
                "en": "Insight into your health and lifespan, based on real figures. LeefLang for the Netherlands, LängerLeben for Germany and Austria.",
                "de": "Einblick in deine Gesundheit und Lebenserwartung, auf Basis amtlicher Zahlen. LeefLang für die Niederlande, LängerLeben für Deutschland und Österreich."}},
-    {"id": "energy", "apps": ["maxi", "mini", "stroomprijs"],
+    {"id": "energy", "apps": ["maxi", "stroomprijs"],
      "name": {"nl": "Energie", "en": "Energy", "de": "Energie"},
      "intro": {"nl": "Zien wat je verbruikt en wat stroom kost, voor iedereen met een dynamisch contract of een HomeWizard P1-meter. Allemaal voor de Mac.",
                "en": "See what you use and what electricity costs, for anyone with a dynamic tariff or a HomeWizard P1 meter. All for the Mac.",
@@ -198,29 +198,16 @@ APPS = {
     "maxi": {
         "menubar": "meter",  # label in de Mac-menubalk: stroom, batterij, prijs
         "card": "#3D3461",  # kleur van de kaart op de supportpagina
-        "short": "Meterkast Maxi",  # onder het icoon bovenaan de homepage
-        "name": "Meterkast Monitor Maxi", "icon": "maxi.png", "tint": "#E3DFEC", "kind": "mac",
+        # Was "Meterkast Monitor Maxi"; na de afwijzing door Apple één app "Meterkast Monitor" (Ed, 17-12-2026).
+        "short": "Meterkast Monitor",  # onder het icoon bovenaan de homepage
+        "name": "Meterkast Monitor", "icon": "maxi.png", "tint": "#E3DFEC", "kind": "mac",
         "tag": {"nl": "Je energie en kosten op je Mac", "en": "Your energy and costs on your Mac", "de": "Deine Energie und Kosten auf dem Mac"},
         "desc": {"nl": "Stroom, gas, water, zonnepanelen en thuisbatterijen, live en per dag, week, maand en jaar, met de kosten volgens jouw tarief.",
                  "en": "Electricity, gas, water, solar and home batteries, live and by day, week, month and year, with costs on your own tariff.",
                  "de": "Strom, Gas, Wasser, Solaranlage und Heimspeicher, live und pro Tag, Woche, Monat und Jahr, mit den Kosten nach deinem Tarif."},
-        "facts": [("price", {"nl": "€ 3,99", "en": "€ 3.99", "de": "3,99 €"}), ("for", MAC), ("needs", P1)],
+        "facts": [("price", {"nl": "€ 2,99", "en": "€ 2.99", "de": "2,99 €"}), ("for", MAC), ("needs", P1)],
         "buttons": [("mac", None)],  # Mac App Store-link invullen zodra de app in de winkel staat
         "shots": ["maxi-1-{lang}.jpg", "maxi-2-{lang}.jpg", "maxi-3-{lang}.jpg"],
-        "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
-    },
-    "mini": {
-        "menubar": "meter",  # label in de Mac-menubalk: stroom, batterij, prijs
-        "card": "#3D3461",  # kleur van de kaart op de supportpagina
-        "short": "Meterkast Mini",  # onder het icoon bovenaan de homepage
-        "name": "Meterkast Monitor Mini", "icon": "mini.png", "tint": "#E3DFEC", "kind": "mac",
-        "tag": {"nl": "Je meterkast in de menubalk", "en": "Your energy in the menu bar", "de": "Dein Zählerkasten in der Menüleiste"},
-        "desc": {"nl": "Je verbruik, je thuisbatterijen en de stroomprijs van nu. Eén klik en je ziet wat je vandaag hebt verbruikt en wat het kost.",
-                 "en": "Your usage, your home batteries and the current electricity price. One click shows what you used today and what it cost.",
-                 "de": "Dein Verbrauch, dein Heimspeicher und der aktuelle Strompreis. Ein Klick zeigt, was du heute verbraucht hast und was es kostet."},
-        "facts": [("price", {"nl": "€ 1,99", "en": "€ 1.99", "de": "1,99 €"}), ("for", MAC), ("needs", P1)],
-        "buttons": [("mac", None)],
-        "shots": ["mini-1-{lang}.jpg", "mini-2-{lang}.jpg"],
         "support": PRIVACY + "/meterkastmonitor-privacy/support.html", "privacy": PRIVACY + "/meterkastmonitor-privacy/",
     },
     "stroomprijs": {
@@ -240,5 +227,5 @@ APPS = {
     },
 }
 
-# Supportpagina: Maxi en Mini delen één support- en privacypagina.
-SUPPORT_ROWS = {"energy": [("maxi", "Meterkast Monitor Maxi & Mini"), ("stroomprijs", None)]}
+# Supportpagina: rijen per groep (standaard de apps van de groep). Leeg: alles volgens GROUPS.
+SUPPORT_ROWS = {}

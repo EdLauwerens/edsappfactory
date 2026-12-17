@@ -49,7 +49,7 @@ save(NSSize(width: 1200, height: 630), "assets/og.png") { r in
     title.draw(at: NSPoint(x: 80, y: 470))
     NSAttributedString(string: "Van idee tot app · From idea to app · Von der Idee zur App",
                        attributes: [.font: font(28, .regular), .foregroundColor: slate]).draw(at: NSPoint(x: 82, y: 410))
-    let icons = ["siporsave", "leeflang", "maxi", "mini", "stroomprijs"]
+    let icons = ["siporsave", "leeflang", "laengerleben", "maxi", "stroomprijs"]
     for (i, name) in icons.enumerated() {
         guard let img = NSImage(contentsOfFile: "assets/icons/\(name).png") else { continue }
         let rect = NSRect(x: 80 + CGFloat(i) * 176, y: 110, width: 150, height: 150)

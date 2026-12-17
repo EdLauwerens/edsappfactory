@@ -24,8 +24,8 @@ wijzigen. `style.css` wel. Favicon en deelplaatje (`assets/og.png`): `swift desi
 Lokaal bekijken: `python3 -m http.server 8765` in deze map, dan http://localhost:8765.
 
 ## Nog open
-- Mac App Store-links van Meterkast Monitor Maxi, Mini en Stroomprijs Menubalk (staan op "Binnenkort"; 01-12-2026 nog
-  niet in de winkel gevonden). Invullen in `content.py` bij `buttons`.
+- Mac App Store-links van Meterkast Monitor en Stroomprijs Menubalk (staan op "Binnenkort"). Invullen in `content.py`
+  bij `buttons`.
 - Support- en privacypagina's staan nog op de oude GitHub Pages-adressen; later eventueel verhuizen.
 
 ## Domeinen
